@@ -255,3 +255,10 @@ body[data-theme="10"] .mh-result :is(small,span:not(.badge):not([class*="hit"]):
 body[data-theme="10"] .inner-page:not(.ad-page) .soft-box :is(p,b,span,small){color:var(--gira-ink)}
 body[data-theme="10"] main .back-link{background:#15120d;color:var(--gira-sub);border-color:#3a3020}
 body[data-theme="10"] .mh-result>span:last-child{color:var(--gira-ink);border-color:#8a6a1e}
+/* 会員登録の案内の箱（白と緑が残っていた） */
+body[data-theme="10"] .registration-box{background:var(--gira-panel);border:1.5px solid #8a6a1e;border-radius:16px;box-shadow:var(--pop-shadow-s);padding:18px 16px;margin-top:24px}
+body[data-theme="10"] .registration-box .registration-lead{color:#ffe9a0}
+body[data-theme="10"] .registration-box .registration-note{color:var(--gira-sub)}
+body[data-theme="10"] .registration-box .cta-green{background:var(--gira-btn);color:#3a2300;border:1px solid #fff6c9;border-radius:999px;box-shadow:0 4px 0 #a85f00,0 0 18px rgba(226,185,85,.6);text-shadow:none}
+body[data-theme="10"] .registration-box .cta-green :is(b,small,span){color:#3a2300}
+body[data-theme="10"] .registration-box .cta-green .cta-chat{background:#3a2300;color:#ffe9a0}
