@@ -1,0 +1,257 @@
+/* 「ギラギラ」の見た目（2026-12-07 ユーザー指示「もっとオリパサイトみたいにギラギラしてていい」）。
+   デザイン 10（金と赤の絵）を使い、濃い紺の背景・金のふち・光るボタンにする。配置と間隔は pop.css と同じ。
+   ほかのデザインには影響しない。タイプの意匠（本命＝赤白、穴馬＝黒金、データ＝青銀）は変えない。
+   文言は変えない（的中や利益をあおる表現は足さない）。 */
+body[data-theme="10"]{--pop-ink:#2a2a33;--pop-bg:#fff7e6;--pop-line:#eadfca;--pop-green:#5aa512;--pop-green-d:#3f7a09;--pop-pink:#e8456b;--pop-yellow:#ffd23c;--pop-blue:#3e8bff;--pop-edge:#e3d9c4;--pop-shadow:0 4px 16px rgba(42,42,51,.09);--pop-shadow-s:0 2px 8px rgba(42,42,51,.06);
+  --accent:#e8456b;--oj-accent:#e8456b;--oj-pale:#fff0f3;--oj-paper:#fff7e6}
+body[data-theme="10"] .app-shell{background:var(--pop-bg)}
+body[data-theme="10"] main{background:var(--pop-bg)}
+
+/* 上の帯 */
+body[data-theme="10"] .site-header{background:#fff;border-bottom:1px solid var(--pop-edge)}
+body[data-theme="10"] .site-header .brand span{color:var(--pop-ink)}
+body[data-theme="10"] .site-header .brand small{color:var(--pop-pink)}
+body[data-theme="10"] #member-icon{background:var(--pop-green);border:1px solid var(--pop-edge);box-shadow:var(--pop-shadow)}
+
+/* 中央／地方の切り替え */
+body[data-theme="10"] .market-tabs{background:var(--pop-bg);border-bottom:0;padding-top:12px}
+body[data-theme="10"] .market-tabs button{border:1px solid var(--pop-edge);border-radius:999px;background:#fff;color:var(--pop-ink);min-height:52px;box-shadow:var(--pop-shadow-s)}
+body[data-theme="10"] .market-tabs button[aria-pressed=true]{background:var(--pop-green);border-color:var(--pop-ink);color:#fff;box-shadow:var(--pop-shadow)}
+
+/* 上の大きな絵 */
+body[data-theme="10"] .sales-hero{margin:14px 14px 0;border:1px solid var(--pop-edge);border-radius:18px;overflow:hidden;box-shadow:var(--pop-shadow);background:var(--pop-ink)}
+body[data-theme="10"] .news-ribbon{background:var(--pop-ink);color:#fff}
+body[data-theme="10"] .news-ribbon b{background:var(--pop-yellow);color:var(--pop-ink);border-radius:999px;padding-inline:10px}
+body[data-theme="10"] .hero-promise{background:var(--pop-pink);color:#fff}
+
+/* 記事カード */
+body[data-theme="10"] .catalog-card{background:#fff;border:1px solid var(--pop-edge);border-radius:18px;overflow:hidden;box-shadow:var(--pop-shadow);margin-bottom:22px}
+body[data-theme="10"] .catalog-status{border-bottom:1px solid var(--pop-edge)}
+body[data-theme="10"] .catalog-status .badge{border-radius:999px;padding:2px 12px}
+body[data-theme="10"] .catalog-card .mg-eyecatch::after{border-width:0}
+body[data-theme="10"] .catalog-data4{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px;background:#fff;border-top:0}
+body[data-theme="10"] .catalog-data4>span{border:1px solid var(--pop-line);border-radius:10px;background:#fbfdf5;padding:6px 2px;font-size:10px;color:#6b6c7a;line-height:1.5}
+body[data-theme="10"] .catalog-data4>span:last-child{border:1px solid var(--pop-line)}
+body[data-theme="10"] .catalog-data4 b,body[data-theme="10"] .catalog-data4>span:last-child b{font-size:14px;color:var(--pop-ink);line-height:1.5;white-space:nowrap}
+body[data-theme="10"] .catalog-action{margin:2px 10px 12px;border-radius:999px;background:var(--pop-green);color:#fff;border:1px solid var(--pop-edge);box-shadow:0 3px 0 var(--pop-green-d);font-weight:900;text-align:center;justify-content:center}
+body[data-theme="10"] .catalog-paid .catalog-action{background:#fff;color:var(--pop-ink);box-shadow:var(--pop-shadow)}
+
+/* ボタン・箱 */
+body[data-theme="10"] main button.primary{border-radius:999px;background:var(--pop-green);color:#fff;border:1px solid var(--pop-edge);box-shadow:0 3px 0 var(--pop-green-d)}
+body[data-theme="10"] main button.secondary{border-radius:999px;background:#fff;color:var(--pop-ink);border:1px solid var(--pop-edge);box-shadow:var(--pop-shadow)}
+body[data-theme="10"] .empty,body[data-theme="10"] .mh-provider,body[data-theme="10"] .pl-card,body[data-theme="10"] .sales-faq details{border:1px solid var(--pop-edge);border-radius:16px;background:#fff;box-shadow:var(--pop-shadow-s)}
+body[data-theme="10"] .cast-home{background:#fff;border:1px solid var(--pop-edge);border-radius:18px;box-shadow:var(--pop-shadow);overflow:hidden}
+
+/* 下の固定メニュー */
+body[data-theme="10"] #bottom-nav{background:#fff;border-top:1px solid var(--pop-edge);box-shadow:none}
+body[data-theme="10"] #bottom-nav button{color:#77788a;border-radius:14px}
+body[data-theme="10"] #bottom-nav button[aria-current=page]{color:var(--pop-ink);background:var(--pop-yellow);font-weight:900}
+#bottom-nav button{min-width:0}
+#bottom-nav button span{white-space:nowrap}
+@media (max-width:420px){#bottom-nav{padding-inline:4px;gap:2px}#bottom-nav button{font-size:11px;padding-inline:0}}
+
+body[data-theme="10"] .site-footer{background:var(--pop-ink);color:#e9e4d8}
+
+/* ── 間隔をそろえる（2026-12-03 ユーザー指摘「ボタンとかテキストの空間がおかしい」）──
+   左右の余白は 14px、箱どうしの間は 24px、箱の中の余白は 14〜16px に統一する。 */
+body[data-theme="10"] .sales-content{padding:0 14px 28px}
+body[data-theme="10"] .sales-heading{display:block;margin:30px 0 0;padding:0;background:none;border:0;box-shadow:none;color:var(--pop-ink);text-align:left;font-size:22px;line-height:1.35;letter-spacing:.01em}
+body[data-theme="10"] .sales-heading::before{display:none}
+body[data-theme="10"] .sales-heading::after{content:"";display:block;position:static;width:88px;height:7px;margin:8px 0 0;border:0;border-radius:9px;background:linear-gradient(90deg,var(--pop-pink) 0 25%,var(--pop-yellow) 25% 50%,var(--pop-green) 50% 75%,var(--pop-blue) 75%)}
+body[data-theme="10"] .sales-heading span{font-size:inherit;color:var(--pop-pink);margin:0;padding:0;background:none}
+body[data-theme="10"] .section-intro{margin:8px 0 0;padding:0;text-align:left;color:#6b6c7a;font-size:13px;line-height:1.6}
+
+body[data-theme="10"] .race-list{margin-top:14px}
+body[data-theme="10"] .catalog-card{margin:0 0 22px}
+body[data-theme="10"] .catalog-status{padding:9px 14px}
+body[data-theme="10"] .catalog-card .baked-race-art{padding:0;background:none}
+body[data-theme="10"] .catalog-card .baked-race-art::before,body[data-theme="10"] .catalog-card .baked-race-art::after{display:none}
+body[data-theme="10"] .catalog-card .holo-media-frame{border:0;border-radius:0;box-shadow:none;margin:0;width:100%}
+body[data-theme="10"] .cast-strip{padding:10px 14px}
+body[data-theme="10"] .catalog-race-copy{padding:12px 14px 10px}
+body[data-theme="10"] .catalog-data4{padding:2px 14px 12px;gap:6px}
+body[data-theme="10"] .catalog-action{margin:0 14px 16px;min-height:50px;padding:0 16px;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1}
+
+body[data-theme="10"] .mh-provider{margin:24px 0 0;padding:16px}
+body[data-theme="10"] .cast-home{margin:24px 0 0;padding:18px 14px 14px}
+body[data-theme="10"] .cast-home .cast-tabs{background:none;padding:12px 0}
+body[data-theme="10"] .cast-home .cast-all{border:1px solid var(--pop-edge);border-radius:999px;background:#fff;min-height:48px;padding:0 18px;box-shadow:var(--pop-shadow)}
+body[data-theme="10"] .cast-home>p{margin:12px 0 0}
+
+body[data-theme="10"] .results-promo{padding:0}
+body[data-theme="10"] .result-examples{margin:14px 0 0;display:grid;gap:8px;border:0;background:none}
+body[data-theme="10"] .result-examples>div{border:1px solid var(--pop-edge);border-radius:14px;background:#fff;padding:12px 14px}
+body[data-theme="10"] .results-promo .secondary{margin-top:14px}
+
+body[data-theme="10"] .sales-faq details{margin:10px 0 0;padding:0;overflow:hidden}
+body[data-theme="10"] .sales-faq .sales-heading+details{margin-top:14px}
+body[data-theme="10"] .sales-faq summary{padding:14px 16px;min-height:0;line-height:1.5}
+body[data-theme="10"] .sales-faq details p{margin:0;padding:0 16px 14px;line-height:1.7}
+
+body[data-theme="10"] main button.primary,body[data-theme="10"] main button.secondary{min-height:52px;padding:0 20px;font-size:16px}
+body[data-theme="10"] #bottom-nav{padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:4px}
+body[data-theme="10"] #bottom-nav button{min-height:50px;padding:5px 0 4px;gap:3px;line-height:1.2}
+
+
+/* 中のページ（料金・マイページ・このサイトについて など） */
+body[data-theme="10"] .inner-page .detail-bar{margin:30px 0 14px;padding:0;background:none;border:0;box-shadow:none;border-radius:0;color:var(--pop-ink);font-size:20px;line-height:1.35;text-align:left}
+body[data-theme="10"] .inner-page .detail-bar::before{display:none}
+body[data-theme="10"] .inner-page .detail-bar::after{content:"";display:block;position:static;width:88px;height:7px;margin:8px 0 0;border:0;border-radius:9px;background:linear-gradient(90deg,var(--pop-pink) 0 25%,var(--pop-yellow) 25% 50%,var(--pop-green) 50% 75%,var(--pop-blue) 75%)}
+body[data-theme="10"] .page-masthead{background:#fff;border-bottom:1px solid var(--pop-edge)}
+body[data-theme="10"] .ac-panel{border:1px solid var(--pop-edge);border-radius:16px;background:#fff;padding:16px;box-shadow:var(--pop-shadow-s)}
+body[data-theme="10"] .ac-panel>button.primary,body[data-theme="10"] .ac-panel>button.secondary{margin:14px 0 0}
+body[data-theme="10"] .ac-panel .ac-subhead{margin:24px 0 0}
+body[data-theme="10"] .ac-panel .ac-actions{display:grid;gap:12px;margin-top:16px}
+body[data-theme="10"] .ac-panel .ac-actions button{margin:0}
+body[data-theme="10"] .member-shortcuts{gap:10px}
+body[data-theme="10"] .member-menu{border:1px solid var(--pop-edge);border-radius:16px;background:#fff;padding:14px 16px;box-shadow:var(--pop-shadow-s)}
+body[data-theme="10"] .pl-card{padding:16px}
+body[data-theme="10"] .inner-page .check-list{margin:0;padding:0;list-style:none}
+body[data-theme="10"] .inner-page .check-list li{padding:6px 0 6px 26px;line-height:1.7}
+body[data-theme="10"] .inner-page .check-list li::before{left:2px;top:6px;color:var(--pop-green);font-weight:900}
+
+/* 黒い太線を減らす（2026-12-07 ユーザー指摘「ボタンも周りの黒い太線とかが多い」）。
+   枠は細く薄い線に、影はやわらかい影にする。緑のボタンは枠線なし。 */
+body[data-theme="10"] main button.primary,body[data-theme="10"] .catalog-action,body[data-theme="10"] #member-icon{border:0}
+body[data-theme="10"] .catalog-paid .catalog-action,body[data-theme="10"] main button.secondary,body[data-theme="10"] .cast-home .cast-all{border:1.5px solid #cfc6b2;box-shadow:var(--pop-shadow-s)}
+body[data-theme="10"] .market-tabs button{border:1.5px solid #cfc6b2;box-shadow:none}
+body[data-theme="10"] .market-tabs button[aria-pressed=true]{border-color:var(--pop-green);box-shadow:0 3px 0 var(--pop-green-d)}
+body[data-theme="10"] .sales-hero{border:0;background:#2a2a33}
+body[data-theme="10"] .catalog-card{border:1px solid var(--pop-edge)}
+body[data-theme="10"] .catalog-status{border-bottom:0}
+body[data-theme="10"] .site-header{border-bottom:1px solid var(--pop-edge)}
+body[data-theme="10"] #bottom-nav{border-top:1px solid var(--pop-edge);box-shadow:0 -4px 14px rgba(42,42,51,.06)}
+
+
+/* ── ここからギラギラ専用 ── */
+body[data-theme="10"]{--pop-ink:#1d1730;--pop-bg:#120a2c;--pop-line:#ecd9a0;--pop-edge:#d9b24a;--pop-green:#ffb300;--pop-green-d:#a85f00;--pop-pink:#ff3d7f;--pop-yellow:#ffd23c;
+  --gira-gold:linear-gradient(135deg,#fff6c9 0%,#f2c84b 28%,#b9811a 50%,#ffe9a0 72%,#c8922a 100%);
+  --gira-btn:linear-gradient(180deg,#fff3a6 0%,#ffd23c 38%,#ff9d0a 100%);
+  --gira-rainbow:linear-gradient(90deg,#ff3d7f,#ffb300,#ffe95c,#39d98a,#3ec5ff,#a66bff,#ff3d7f);
+  --pop-shadow:0 0 0 1px rgba(255,236,170,.35),0 6px 22px rgba(255,190,60,.28),0 0 28px rgba(166,107,255,.22);
+  --pop-shadow-s:0 0 0 1px rgba(255,236,170,.3),0 3px 12px rgba(255,190,60,.22);
+  --accent:#ffb300;--oj-accent:#c8102e;--oj-pale:#fff6dc;--oj-paper:#120a2c}
+body[data-theme="10"] .app-shell,body[data-theme="10"] main{background:
+  radial-gradient(1px 1px at 12% 8%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 78% 14%,#ffe9a0 50%,transparent 51%),radial-gradient(1px 1px at 42% 31%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 46%,#ffd9f0 50%,transparent 51%),radial-gradient(1px 1px at 22% 62%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 64% 78%,#ffe9a0 50%,transparent 51%),radial-gradient(1px 1px at 8% 90%,#fff 50%,transparent 51%),
+  radial-gradient(120% 60% at 50% 0%,#4a1d8f 0%,transparent 60%),radial-gradient(90% 50% at 100% 60%,#7a1146 0%,transparent 60%),linear-gradient(180deg,#1a0f40,#0d0822);background-size:260px 420px,260px 420px,260px 420px,260px 420px,260px 420px,260px 420px,260px 420px,100% 900px,100% 1400px,auto;background-color:#0d0822}
+
+/* 上の帯 */
+body[data-theme="10"] .site-header{background:linear-gradient(180deg,#22124f,#150b36);border-bottom:2px solid transparent;border-image:var(--gira-rainbow) 1}
+body[data-theme="10"] .site-header .brand span{color:#fff;text-shadow:0 0 12px rgba(255,210,90,.55)}
+body[data-theme="10"] .site-header .brand small{color:#ffd76a}
+body[data-theme="10"] #member-icon{background:var(--gira-btn);color:#3a2300;box-shadow:0 0 0 2px #fff6c9,0 0 14px rgba(255,190,60,.7)}
+
+/* 中央／地方 */
+body[data-theme="10"] .market-tabs{background:transparent}
+body[data-theme="10"] .market-tabs button{background:rgba(255,255,255,.07);color:#f4e8c4;border:1.5px solid rgba(236,201,110,.6);box-shadow:none}
+body[data-theme="10"] .market-tabs button[aria-pressed=true]{background:var(--gira-btn);color:#3a2300;border-color:#fff6c9;box-shadow:0 3px 0 #a85f00,0 0 18px rgba(255,190,60,.6)}
+
+/* 上の大きな絵 */
+body[data-theme="10"] .sales-hero{border:2px solid transparent;background:linear-gradient(#150b36,#150b36) padding-box,var(--gira-gold) border-box;box-shadow:0 0 0 1px rgba(255,246,201,.4),0 0 26px rgba(255,190,60,.5),0 0 60px rgba(166,107,255,.35)}
+body[data-theme="10"] .news-ribbon{background:linear-gradient(90deg,#2a1560,#150b36);color:#fff}
+body[data-theme="10"] .news-ribbon b{background:var(--gira-btn);color:#3a2300}
+body[data-theme="10"] .hero-promise{background:linear-gradient(90deg,#c8102e,#ff3d7f 50%,#c8102e);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+
+/* 見出し（紺の上に金の文字） */
+body[data-theme="10"] .sales-heading,body[data-theme="10"] .sales-content .detail-bar{color:#ffe9a0;background:var(--gira-gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(255,200,80,.45));font-size:24px}
+body[data-theme="10"] .sales-heading span{color:inherit;-webkit-text-fill-color:#ff7fb0}
+body[data-theme="10"] .sales-heading::after{background:var(--gira-rainbow);-webkit-text-fill-color:initial;width:120px;height:5px;box-shadow:0 0 12px rgba(255,120,200,.7)}
+body[data-theme="10"] .sales-content{color:#e9defa}
+body[data-theme="10"] .sales-content .section-intro,body[data-theme="10"] .sales-content>p,body[data-theme="10"] .sales-content .small,body[data-theme="10"] #mh-root>.small,body[data-theme="10"] .catalog-section>p{color:#cfc3ea}
+
+/* 記事カード：金のふちと光 */
+body[data-theme="10"] .catalog-card{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--gira-gold) border-box;color:var(--pop-ink);position:relative}
+body[data-theme="10"] .catalog-card .baked-race-art{position:relative;overflow:hidden}
+body[data-theme="10"] .catalog-card .baked-race-art::after{content:"";display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 46%,rgba(255,220,255,.35) 50%,rgba(160,230,255,.3) 54%,transparent 68%);background-size:260% 100%;mix-blend-mode:screen;animation:gira-sweep 3.6s ease-in-out infinite}
+body[data-theme="10"] .catalog-data4>span{background:linear-gradient(180deg,#fffdf2,#fff3cf);border:1px solid #e6c766}
+body[data-theme="10"] .catalog-data4 b,body[data-theme="10"] .catalog-data4>span:last-child b{color:#3a2300}
+
+/* ボタン：金に光る */
+body[data-theme="10"] .catalog-action,body[data-theme="10"] main button.primary{background:var(--gira-btn);color:#3a2300;border:1px solid #fff6c9;box-shadow:0 4px 0 #a85f00,0 0 18px rgba(255,190,60,.65);text-shadow:0 1px 0 rgba(255,255,255,.6);position:relative;overflow:hidden}
+body[data-theme="10"] .catalog-action::after,body[data-theme="10"] main button.primary::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:gira-shine 2.8s ease-in-out infinite;pointer-events:none}
+body[data-theme="10"] .catalog-paid .catalog-action,body[data-theme="10"] main button.secondary,body[data-theme="10"] .cast-home .cast-all{background:linear-gradient(180deg,#2b1a63,#170d3c);color:#ffe9a0;border:1.5px solid #e2b955;box-shadow:0 3px 0 #0a0520,0 0 14px rgba(226,185,85,.4);text-shadow:none}
+body[data-theme="10"] .catalog-paid .catalog-action::after{display:none}
+
+/* 箱 */
+body[data-theme="10"] .empty,body[data-theme="10"] .mh-provider,body[data-theme="10"] .cast-home,body[data-theme="10"] .pl-card,body[data-theme="10"] .sales-faq details,body[data-theme="10"] .result-examples>div,body[data-theme="10"] .ac-panel,body[data-theme="10"] .member-menu{border:1.5px solid #e2b955;background:#fffdf5;color:var(--pop-ink)}
+body[data-theme="10"] .cast-home .cast-tabs{background:none}
+
+/* 中のページは、読みやすさのため明るい紙の色の上に置く */
+body[data-theme="10"] .inner-page{background:#fffdf5;color:var(--pop-ink)}
+body[data-theme="10"] .inner-page .detail-bar{color:#7a4b00}
+body[data-theme="10"] .inner-page .detail-bar::after{background:var(--gira-rainbow)}
+body[data-theme="10"] .inner-page .check-list li::before{color:#c8860a}
+body[data-theme="10"] .page-masthead{background:linear-gradient(180deg,#22124f,#150b36);border-bottom:2px solid #e2b955}
+body[data-theme="10"] .page-masthead h1{background:var(--gira-gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+body[data-theme="10"] .page-masthead p{color:#e9defa}
+
+/* 下の固定メニュー */
+body[data-theme="10"] #bottom-nav{background:linear-gradient(180deg,#22124f,#0d0822);border-top:2px solid transparent;border-image:var(--gira-rainbow) 1;box-shadow:0 -6px 22px rgba(120,60,220,.45)}
+body[data-theme="10"] #bottom-nav button{color:#b9add9}
+body[data-theme="10"] #bottom-nav button[aria-current=page]{background:var(--gira-btn);color:#3a2300;box-shadow:0 0 14px rgba(255,190,60,.7)}
+body[data-theme="10"] .site-footer{background:#0a0520;color:#cfc3ea}
+
+@keyframes gira-shine{0%,55%{left:-60%}100%{left:130%}}
+@keyframes gira-sweep{0%,40%{background-position:130% 0}100%{background-position:-60% 0}}
+@media (prefers-reduced-motion:reduce){body[data-theme="10"] .catalog-action::after,body[data-theme="10"] main button.primary::after,body[data-theme="10"] .catalog-card .baked-race-art::after{animation:none;display:none}}
+body[data-theme="10"] .site-header{background:linear-gradient(180deg,#22124f,#150b36)!important;border-bottom:2px solid transparent!important;border-image:var(--gira-rainbow) 1!important}
+body[data-theme="10"] .site-header .brand,body[data-theme="10"] .site-header .brand span{color:#fff}
+
+/* ── 全体を黒と金に寄せる（2026-12-07 ユーザー指示「全て黒と金に寄せてもいいんじゃない？」）──
+   紫・ピンク・虹色をやめて、黒地に金だけにする。記事カードの中身と記事の本文は、タイプの色（赤白・黒金・青銀）を
+   読み分けられるよう、明るい地のまま残す。 */
+body[data-theme="10"]{--pop-bg:#0a0907;--pop-pink:#e2b955;--oj-paper:#0a0907;--gira-rainbow:linear-gradient(90deg,#8a6a1e,#fff3c0,#e2b955,#fff3c0,#8a6a1e);--gira-ink:#f3e9c8;--gira-sub:#b9ad8c;--gira-panel:#15120d;
+  --pop-shadow:0 0 0 1px rgba(255,236,170,.3),0 6px 22px rgba(226,185,85,.25);--pop-shadow-s:0 0 0 1px rgba(255,236,170,.22),0 3px 12px rgba(226,185,85,.18)}
+body[data-theme="10"] .app-shell,body[data-theme="10"] main{background:
+  radial-gradient(1px 1px at 12% 8%,#fff3c0 50%,transparent 51%),radial-gradient(1.5px 1.5px at 78% 14%,#e2b955 50%,transparent 51%),radial-gradient(1px 1px at 42% 31%,#fff3c0 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 46%,#e2b955 50%,transparent 51%),radial-gradient(1px 1px at 22% 62%,#fff3c0 50%,transparent 51%),radial-gradient(1.5px 1.5px at 64% 78%,#e2b955 50%,transparent 51%),radial-gradient(1px 1px at 8% 90%,#fff3c0 50%,transparent 51%),
+  radial-gradient(110% 50% at 50% 0%,rgba(226,185,85,.28) 0%,transparent 62%),linear-gradient(180deg,#14110b,#060504);background-size:260px 420px,260px 420px,260px 420px,260px 420px,260px 420px,260px 420px,260px 420px,100% 800px,auto;background-color:#060504}
+body[data-theme="10"] .site-header{background:linear-gradient(180deg,#1a160e,#0a0907)!important}
+body[data-theme="10"] .site-header .brand span{text-shadow:0 0 12px rgba(226,185,85,.5)}
+body[data-theme="10"] .site-header .brand small{color:#e2b955}
+body[data-theme="10"] .market-tabs button{background:#15120d;color:var(--gira-ink);border-color:#8a6a1e}
+body[data-theme="10"] .sales-hero{background:linear-gradient(#0a0907,#0a0907) padding-box,var(--gira-gold) border-box;box-shadow:0 0 0 1px rgba(255,246,201,.35),0 0 30px rgba(226,185,85,.45)}
+body[data-theme="10"] .news-ribbon{background:#0a0907}
+body[data-theme="10"] .hero-promise{background:linear-gradient(90deg,#0a0907,#2a2110 50%,#0a0907);color:#ffe9a0;text-shadow:none;border-top:1px solid #8a6a1e}
+body[data-theme="10"] .sales-heading span{-webkit-text-fill-color:transparent}
+body[data-theme="10"] .sales-heading::after{box-shadow:0 0 12px rgba(226,185,85,.6)}
+body[data-theme="10"] .sales-content{color:var(--gira-ink)}
+body[data-theme="10"] .sales-content .section-intro,body[data-theme="10"] .sales-content>p,body[data-theme="10"] .sales-content .small,body[data-theme="10"] #mh-root>.small,body[data-theme="10"] .catalog-section>p{color:var(--gira-sub)}
+body[data-theme="10"] .catalog-card .baked-race-art::after{background:linear-gradient(115deg,transparent 30%,rgba(255,243,192,.6) 47%,rgba(255,255,255,.35) 50%,rgba(226,185,85,.3) 53%,transparent 68%);background-size:260% 100%}
+body[data-theme="10"] .catalog-paid .catalog-action,body[data-theme="10"] main button.secondary,body[data-theme="10"] .cast-home .cast-all{background:linear-gradient(180deg,#221c10,#0a0907);box-shadow:0 3px 0 #000,0 0 14px rgba(226,185,85,.35)}
+
+/* 箱：黒地に金のふち、文字は生成り色 */
+body[data-theme="10"] .empty,body[data-theme="10"] .mh-provider,body[data-theme="10"] .cast-home,body[data-theme="10"] .pl-card,body[data-theme="10"] .sales-faq details,body[data-theme="10"] .result-examples>div,body[data-theme="10"] .ac-panel,body[data-theme="10"] .member-menu{background:var(--gira-panel);border-color:#8a6a1e;color:var(--gira-ink)}
+body[data-theme="10"] :is(.empty,.mh-provider,.cast-home,.pl-card,.sales-faq details,.result-examples>div,.ac-panel,.member-menu) :is(b,strong,h2,h3,summary,li){color:var(--gira-ink)}
+body[data-theme="10"] :is(.empty,.mh-provider,.cast-home,.pl-card,.sales-faq details,.result-examples>div,.ac-panel,.member-menu) :is(p,small,em){color:var(--gira-sub)}
+body[data-theme="10"] .mh-provider>span,body[data-theme="10"] .pl-label{background:var(--gira-btn);color:#3a2300}
+body[data-theme="10"] .cast-home .cast-tabs button{background:#0a0907;border-color:#8a6a1e}
+body[data-theme="10"] .pl-price b{color:#ffe9a0}
+body[data-theme="10"] .pl-status{background:transparent;color:var(--gira-ink);border-color:#8a6a1e}
+body[data-theme="10"] .pl-schedule{border-color:#3a3020}
+body[data-theme="10"] .ac-subhead{border-color:#8a6a1e}
+body[data-theme="10"] .member-menu .menu-icon{background:#221c10;color:#e2b955;border-color:#8a6a1e}
+
+/* 中のページも黒地に */
+body[data-theme="10"] .inner-page:not(.ad-page){background:transparent;color:var(--gira-ink)}
+body[data-theme="10"] .inner-page:not(.ad-page) :is(p,li,dd,td){color:var(--gira-ink)}
+body[data-theme="10"] .inner-page:not(.ad-page) .small,body[data-theme="10"] .inner-page:not(.ad-page) small{color:var(--gira-sub)}
+body[data-theme="10"] .inner-page:not(.ad-page) .detail-bar{color:#ffe9a0}
+body[data-theme="10"] .inner-page:not(.ad-page) .check-list li::before{color:#e2b955}
+body[data-theme="10"] .page-masthead{background:linear-gradient(180deg,#1a160e,#0a0907);border-bottom:1px solid #8a6a1e}
+body[data-theme="10"] .page-masthead p{color:var(--gira-sub)}
+body[data-theme="10"] .page-masthead>span{background:var(--gira-btn);color:#3a2300}
+body[data-theme="10"] #bottom-nav{background:linear-gradient(180deg,#1a160e,#060504);box-shadow:0 -6px 22px rgba(226,185,85,.25)}
+body[data-theme="10"] #bottom-nav button{color:#a89c7c}
+body[data-theme="10"] .site-footer{background:#060504;color:var(--gira-sub);border-top:1px solid #3a3020}
+body[data-theme="10"] .inner-page:not(.ad-page) .lg-draft{background:#1d160a;border:1px solid #e2b955;color:var(--gira-ink)}
+body[data-theme="10"] .inner-page:not(.ad-page) .lg-draft b{color:#ffe9a0}
+body[data-theme="10"] .inner-page:not(.ad-page) .lg-draft p{color:var(--gira-ink)}
+
+/* 白い箱が残っていた所（結果の集計・結果の行・説明の箱・戻るリンク）も黒地に。記事管理（.ad-page）は作業画面なので明るいまま。 */
+body[data-theme="10"] .mh-tally>span,body[data-theme="10"] .mh-result,body[data-theme="10"] .inner-page:not(.ad-page) .soft-box{background:var(--gira-panel);border:1px solid #8a6a1e;color:var(--gira-ink)}
+body[data-theme="10"] .mh-tally>span :is(b,small,span),body[data-theme="10"] .mh-result :is(b,strong){color:var(--gira-ink)}
+body[data-theme="10"] .mh-tally>span b{color:#ffe9a0}
+body[data-theme="10"] .mh-result :is(small,span:not(.badge):not([class*="hit"]):not([class*="status"])){color:var(--gira-sub)}
+body[data-theme="10"] .inner-page:not(.ad-page) .soft-box :is(p,b,span,small){color:var(--gira-ink)}
+body[data-theme="10"] main .back-link{background:#15120d;color:var(--gira-sub);border-color:#3a3020}
+body[data-theme="10"] .mh-result>span:last-child{color:var(--gira-ink);border-color:#8a6a1e}

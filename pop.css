@@ -1,48 +1,48 @@
 /* 「B ポップ」の見た目（2026-12-03 ユーザー指示「Bをベースに」）。
    デザイン 08（漫画・集中線）の絵を使い、色と形を明るく・丸く・ふちどりのあるものにする。
    ほかのデザイン（04〜13）には影響しない。タイプの意匠（本命＝赤白、穴馬＝黒金、データ＝青銀）は変えない。 */
-body[data-theme="08"]{--pop-ink:#2a2a33;--pop-bg:#fff7e6;--pop-line:#eadfca;--pop-green:#5aa512;--pop-green-d:#3f7a09;--pop-pink:#e8456b;--pop-yellow:#ffd23c;--pop-blue:#3e8bff;
+body[data-theme="08"]{--pop-ink:#2a2a33;--pop-bg:#fff7e6;--pop-line:#eadfca;--pop-green:#5aa512;--pop-green-d:#3f7a09;--pop-pink:#e8456b;--pop-yellow:#ffd23c;--pop-blue:#3e8bff;--pop-edge:#e3d9c4;--pop-shadow:0 4px 16px rgba(42,42,51,.09);--pop-shadow-s:0 2px 8px rgba(42,42,51,.06);
   --accent:#e8456b;--oj-accent:#e8456b;--oj-pale:#fff0f3;--oj-paper:#fff7e6}
 body[data-theme="08"] .app-shell{background:var(--pop-bg)}
 body[data-theme="08"] main{background:var(--pop-bg)}
 
 /* 上の帯 */
-body[data-theme="08"] .site-header{background:#fff;border-bottom:3px solid var(--pop-ink)}
+body[data-theme="08"] .site-header{background:#fff;border-bottom:1px solid var(--pop-edge)}
 body[data-theme="08"] .site-header .brand span{color:var(--pop-ink)}
 body[data-theme="08"] .site-header .brand small{color:var(--pop-pink)}
-body[data-theme="08"] #member-icon{background:var(--pop-green);border:2px solid var(--pop-ink);box-shadow:0 3px 0 var(--pop-ink)}
+body[data-theme="08"] #member-icon{background:var(--pop-green);border:1px solid var(--pop-edge);box-shadow:var(--pop-shadow)}
 
 /* 中央／地方の切り替え */
 body[data-theme="08"] .market-tabs{background:var(--pop-bg);border-bottom:0;padding-top:12px}
-body[data-theme="08"] .market-tabs button{border:2px solid var(--pop-ink);border-radius:999px;background:#fff;color:var(--pop-ink);min-height:52px;box-shadow:0 3px 0 var(--pop-line)}
-body[data-theme="08"] .market-tabs button[aria-pressed=true]{background:var(--pop-green);border-color:var(--pop-ink);color:#fff;box-shadow:0 4px 0 var(--pop-ink)}
+body[data-theme="08"] .market-tabs button{border:1px solid var(--pop-edge);border-radius:999px;background:#fff;color:var(--pop-ink);min-height:52px;box-shadow:var(--pop-shadow-s)}
+body[data-theme="08"] .market-tabs button[aria-pressed=true]{background:var(--pop-green);border-color:var(--pop-ink);color:#fff;box-shadow:var(--pop-shadow)}
 
 /* 上の大きな絵 */
-body[data-theme="08"] .sales-hero{margin:14px 14px 0;border:3px solid var(--pop-ink);border-radius:18px;overflow:hidden;box-shadow:0 5px 0 var(--pop-ink);background:var(--pop-ink)}
+body[data-theme="08"] .sales-hero{margin:14px 14px 0;border:1px solid var(--pop-edge);border-radius:18px;overflow:hidden;box-shadow:var(--pop-shadow);background:var(--pop-ink)}
 body[data-theme="08"] .news-ribbon{background:var(--pop-ink);color:#fff}
 body[data-theme="08"] .news-ribbon b{background:var(--pop-yellow);color:var(--pop-ink);border-radius:999px;padding-inline:10px}
 body[data-theme="08"] .hero-promise{background:var(--pop-pink);color:#fff}
 
 /* 記事カード */
-body[data-theme="08"] .catalog-card{background:#fff;border:3px solid var(--pop-ink);border-radius:18px;overflow:hidden;box-shadow:0 6px 0 var(--pop-ink);margin-bottom:22px}
-body[data-theme="08"] .catalog-status{border-bottom:2px solid var(--pop-ink)}
+body[data-theme="08"] .catalog-card{background:#fff;border:1px solid var(--pop-edge);border-radius:18px;overflow:hidden;box-shadow:var(--pop-shadow);margin-bottom:22px}
+body[data-theme="08"] .catalog-status{border-bottom:1px solid var(--pop-edge)}
 body[data-theme="08"] .catalog-status .badge{border-radius:999px;padding:2px 12px}
 body[data-theme="08"] .catalog-card .mg-eyecatch::after{border-width:0}
 body[data-theme="08"] .catalog-data4{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px;background:#fff;border-top:0}
-body[data-theme="08"] .catalog-data4>span{border:2px solid var(--pop-line);border-radius:10px;background:#fbfdf5;padding:6px 2px;font-size:10px;color:#6b6c7a;line-height:1.5}
-body[data-theme="08"] .catalog-data4>span:last-child{border:2px solid var(--pop-line)}
+body[data-theme="08"] .catalog-data4>span{border:1px solid var(--pop-line);border-radius:10px;background:#fbfdf5;padding:6px 2px;font-size:10px;color:#6b6c7a;line-height:1.5}
+body[data-theme="08"] .catalog-data4>span:last-child{border:1px solid var(--pop-line)}
 body[data-theme="08"] .catalog-data4 b,body[data-theme="08"] .catalog-data4>span:last-child b{font-size:14px;color:var(--pop-ink);line-height:1.5;white-space:nowrap}
-body[data-theme="08"] .catalog-action{margin:2px 10px 12px;border-radius:999px;background:var(--pop-green);color:#fff;border:2px solid var(--pop-ink);box-shadow:0 4px 0 var(--pop-green-d);font-weight:900;text-align:center;justify-content:center}
-body[data-theme="08"] .catalog-paid .catalog-action{background:#fff;color:var(--pop-ink);box-shadow:0 4px 0 var(--pop-ink)}
+body[data-theme="08"] .catalog-action{margin:2px 10px 12px;border-radius:999px;background:var(--pop-green);color:#fff;border:1px solid var(--pop-edge);box-shadow:0 3px 0 var(--pop-green-d);font-weight:900;text-align:center;justify-content:center}
+body[data-theme="08"] .catalog-paid .catalog-action{background:#fff;color:var(--pop-ink);box-shadow:var(--pop-shadow)}
 
 /* ボタン・箱 */
-body[data-theme="08"] main button.primary{border-radius:999px;background:var(--pop-green);color:#fff;border:2px solid var(--pop-ink);box-shadow:0 4px 0 var(--pop-green-d)}
-body[data-theme="08"] main button.secondary{border-radius:999px;background:#fff;color:var(--pop-ink);border:2px solid var(--pop-ink);box-shadow:0 4px 0 var(--pop-ink)}
-body[data-theme="08"] .empty,body[data-theme="08"] .mh-provider,body[data-theme="08"] .pl-card,body[data-theme="08"] .sales-faq details{border:2px solid var(--pop-ink);border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--pop-line)}
-body[data-theme="08"] .cast-home{background:#fff;border:3px solid var(--pop-ink);border-radius:18px;box-shadow:0 5px 0 var(--pop-ink);overflow:hidden}
+body[data-theme="08"] main button.primary{border-radius:999px;background:var(--pop-green);color:#fff;border:1px solid var(--pop-edge);box-shadow:0 3px 0 var(--pop-green-d)}
+body[data-theme="08"] main button.secondary{border-radius:999px;background:#fff;color:var(--pop-ink);border:1px solid var(--pop-edge);box-shadow:var(--pop-shadow)}
+body[data-theme="08"] .empty,body[data-theme="08"] .mh-provider,body[data-theme="08"] .pl-card,body[data-theme="08"] .sales-faq details{border:1px solid var(--pop-edge);border-radius:16px;background:#fff;box-shadow:var(--pop-shadow-s)}
+body[data-theme="08"] .cast-home{background:#fff;border:1px solid var(--pop-edge);border-radius:18px;box-shadow:var(--pop-shadow);overflow:hidden}
 
 /* 下の固定メニュー */
-body[data-theme="08"] #bottom-nav{background:#fff;border-top:3px solid var(--pop-ink);box-shadow:none}
+body[data-theme="08"] #bottom-nav{background:#fff;border-top:1px solid var(--pop-edge);box-shadow:none}
 body[data-theme="08"] #bottom-nav button{color:#77788a;border-radius:14px}
 body[data-theme="08"] #bottom-nav button[aria-current=page]{color:var(--pop-ink);background:var(--pop-yellow);font-weight:900}
 #bottom-nav button{min-width:0}
@@ -74,12 +74,12 @@ body[data-theme="08"] .catalog-action{margin:0 14px 16px;min-height:50px;padding
 body[data-theme="08"] .mh-provider{margin:24px 0 0;padding:16px}
 body[data-theme="08"] .cast-home{margin:24px 0 0;padding:18px 14px 14px}
 body[data-theme="08"] .cast-home .cast-tabs{background:none;padding:12px 0}
-body[data-theme="08"] .cast-home .cast-all{border:2px solid var(--pop-ink);border-radius:999px;background:#fff;min-height:48px;padding:0 18px;box-shadow:0 3px 0 var(--pop-ink)}
+body[data-theme="08"] .cast-home .cast-all{border:1px solid var(--pop-edge);border-radius:999px;background:#fff;min-height:48px;padding:0 18px;box-shadow:var(--pop-shadow)}
 body[data-theme="08"] .cast-home>p{margin:12px 0 0}
 
 body[data-theme="08"] .results-promo{padding:0}
 body[data-theme="08"] .result-examples{margin:14px 0 0;display:grid;gap:8px;border:0;background:none}
-body[data-theme="08"] .result-examples>div{border:2px solid var(--pop-ink);border-radius:14px;background:#fff;padding:12px 14px}
+body[data-theme="08"] .result-examples>div{border:1px solid var(--pop-edge);border-radius:14px;background:#fff;padding:12px 14px}
 body[data-theme="08"] .results-promo .secondary{margin-top:14px}
 
 body[data-theme="08"] .sales-faq details{margin:10px 0 0;padding:0;overflow:hidden}
@@ -96,15 +96,28 @@ body[data-theme="08"] #bottom-nav button{min-height:50px;padding:5px 0 4px;gap:3
 body[data-theme="08"] .inner-page .detail-bar{margin:30px 0 14px;padding:0;background:none;border:0;box-shadow:none;border-radius:0;color:var(--pop-ink);font-size:20px;line-height:1.35;text-align:left}
 body[data-theme="08"] .inner-page .detail-bar::before{display:none}
 body[data-theme="08"] .inner-page .detail-bar::after{content:"";display:block;position:static;width:88px;height:7px;margin:8px 0 0;border:0;border-radius:9px;background:linear-gradient(90deg,var(--pop-pink) 0 25%,var(--pop-yellow) 25% 50%,var(--pop-green) 50% 75%,var(--pop-blue) 75%)}
-body[data-theme="08"] .page-masthead{background:#fff;border-bottom:3px solid var(--pop-ink)}
-body[data-theme="08"] .ac-panel{border:2px solid var(--pop-ink);border-radius:16px;background:#fff;padding:16px;box-shadow:0 4px 0 var(--pop-line)}
+body[data-theme="08"] .page-masthead{background:#fff;border-bottom:1px solid var(--pop-edge)}
+body[data-theme="08"] .ac-panel{border:1px solid var(--pop-edge);border-radius:16px;background:#fff;padding:16px;box-shadow:var(--pop-shadow-s)}
 body[data-theme="08"] .ac-panel>button.primary,body[data-theme="08"] .ac-panel>button.secondary{margin:14px 0 0}
 body[data-theme="08"] .ac-panel .ac-subhead{margin:24px 0 0}
 body[data-theme="08"] .ac-panel .ac-actions{display:grid;gap:12px;margin-top:16px}
 body[data-theme="08"] .ac-panel .ac-actions button{margin:0}
 body[data-theme="08"] .member-shortcuts{gap:10px}
-body[data-theme="08"] .member-menu{border:2px solid var(--pop-ink);border-radius:16px;background:#fff;padding:14px 16px;box-shadow:0 4px 0 var(--pop-line)}
+body[data-theme="08"] .member-menu{border:1px solid var(--pop-edge);border-radius:16px;background:#fff;padding:14px 16px;box-shadow:var(--pop-shadow-s)}
 body[data-theme="08"] .pl-card{padding:16px}
 body[data-theme="08"] .inner-page .check-list{margin:0;padding:0;list-style:none}
 body[data-theme="08"] .inner-page .check-list li{padding:6px 0 6px 26px;line-height:1.7}
 body[data-theme="08"] .inner-page .check-list li::before{left:2px;top:6px;color:var(--pop-green);font-weight:900}
+
+/* 黒い太線を減らす（2026-12-07 ユーザー指摘「ボタンも周りの黒い太線とかが多い」）。
+   枠は細く薄い線に、影はやわらかい影にする。緑のボタンは枠線なし。 */
+body[data-theme="08"] main button.primary,body[data-theme="08"] .catalog-action,body[data-theme="08"] #member-icon{border:0}
+body[data-theme="08"] .catalog-paid .catalog-action,body[data-theme="08"] main button.secondary,body[data-theme="08"] .cast-home .cast-all{border:1.5px solid #cfc6b2;box-shadow:var(--pop-shadow-s)}
+body[data-theme="08"] .market-tabs button{border:1.5px solid #cfc6b2;box-shadow:none}
+body[data-theme="08"] .market-tabs button[aria-pressed=true]{border-color:var(--pop-green);box-shadow:0 3px 0 var(--pop-green-d)}
+body[data-theme="08"] .sales-hero{border:0;background:#2a2a33}
+body[data-theme="08"] .catalog-card{border:1px solid var(--pop-edge)}
+body[data-theme="08"] .catalog-status{border-bottom:0}
+body[data-theme="08"] .site-header{border-bottom:1px solid var(--pop-edge)}
+body[data-theme="08"] #bottom-nav{border-top:1px solid var(--pop-edge);box-shadow:0 -4px 14px rgba(42,42,51,.06)}
+
