@@ -25,7 +25,7 @@ let filter='all',failure=false,returnTo='read/sat-free',comparisonScroll=null;
 // 会員・記事管理のサーバーに接続しているとき（backend.enabled）だけ、登録・ログインが実際に動く。未接続なら従来のデモ。
 const live=backend.enabled,real=backend.managedOnly;
 // 公開用の表示（本番記事モードで、検証環境ではないとき）：デザインは11に固定し、試作用の帯・デザイン切り替えを出さない。
-const fixed=real&&!backend.localPreview;if(fixed)state.theme='10';try{if(live)returnTo=sessionStorage.getItem('race-note-return')||'';}catch{}
+const fixed=real&&!backend.localPreview;if(fixed)state.theme='04';try{if(live)returnTo=sessionStorage.getItem('race-note-return')||'';}catch{}
 function clearReturn(){returnTo='';try{sessionStorage.removeItem('race-note-return');}catch{}}
 const loadingCard='<div class="status-card" role="status"><b>読み込んでいます…</b></div>';
 function memberCtx(){return {go,toast,icon,btn,innerHero,routeBack,returnTo:()=>returnTo,clearReturn,rerender:render,real,localPreview:backend.localPreview,signedIn:()=>backend.isSignedIn(),market:()=>state.market,current:()=>route().join('/')};}
