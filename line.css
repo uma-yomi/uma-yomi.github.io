@@ -173,3 +173,11 @@ body[data-theme="04"] #bottom-nav{background:#fff;border-top:1px solid #e6e8eb;b
 body[data-theme="04"] #bottom-nav button{color:#8a8f98;border-radius:0;background:none}
 body[data-theme="04"] #bottom-nav button[aria-current=page]{color:#06c755;background:none;font-weight:800;box-shadow:none}
 body[data-theme="04"] .site-footer{background:#fff;color:#777;border-top:1px solid #e6e8eb}
+
+/* ポップなキャラクター（2026-12-08）。絵はChatGPTで作成。元の絵は assets/opt に残してある */
+body[data-theme="04"] .sales-hero .campaign-image{content:url("assets/chara/trio.jpg");background:#fff;aspect-ratio:3/2;object-fit:contain}
+body[data-theme="04"] .sales-hero h1.sr-only{position:static;width:auto;height:auto;margin:0;padding:14px 16px 0;clip:auto;clip-path:none;overflow:visible;white-space:normal;font-size:18px;line-height:1.4;font-weight:800;color:#111;text-align:center;background:#fff}
+body[data-theme="04"] .mg-eyecatch{background:var(--mg-chara,none) right -6% bottom -6%/auto 78% no-repeat,linear-gradient(135deg,var(--mg-a),var(--mg-b))}
+body[data-theme="04"] [data-persona="ojisan"] .mg-eyecatch{--mg-chara:url("assets/chara/honmei.png");--mg-a:#ff6b6b;--mg-b:#ff9a8b}
+body[data-theme="04"] [data-persona="ren"] .mg-eyecatch{--mg-chara:url("assets/chara/ana.png");--mg-a:#2b2622;--mg-b:#5a4a2c}
+body[data-theme="04"] [data-persona="zero"] .mg-eyecatch{--mg-chara:url("assets/chara/data.png");--mg-a:#4a90e2;--mg-b:#8ec5fc}
