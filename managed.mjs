@@ -242,7 +242,7 @@ const groupInfo = [['free', '無料で読める', 'これからのレース。�
 // upcoming = list_upcoming の結果（公開予約した記事の、日付・レース名・区分・公開予定の時刻だけ）。記事へのリンクは出さない。
 function upcomingRow(u) {
   const t = typeOf(u), paid = u.access === 'paid';
-  return `<li class="mg-soon-row" data-persona="${t.persona}"><span class="type-mark" data-persona="${t.persona}" aria-hidden="true">${t.mark}</span><span class="mg-soon-main"><b>${esc(raceLabel(u))}</b><small>${dateLabel(u.race_date)}・${esc(t.name)}</small></span><span class="mg-soon-side"><span class="badge ${paid ? '' : 'free'}">${paid ? (u.tier === 'premium' ? '有料・上位版' : '有料') : '無料'}</span><small>${timeLabel(u.visible_from)} 公開予定</small></span></li>`;
+  return `<li class="mg-soon-row" data-persona="${t.persona}"><i class="mg-soon-dot" aria-hidden="true"></i><span class="mg-soon-main"><b>${esc(raceLabel(u))}</b><small>${dateLabel(u.race_date)}</small><small>${esc(t.name)}</small></span><span class="mg-soon-side"><span class="badge ${paid ? '' : 'free'}">${paid ? (u.tier === 'premium' ? '有料・上位版' : '有料') : '無料'}</span><small>${timeLabel(u.visible_from)} 公開予定</small></span></li>`;
 }
 export function summaryHtml(items, now = new Date(), upcoming = []) {
   const g = groupArticles(items, now);

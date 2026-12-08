@@ -291,7 +291,11 @@ body[data-chrome="live"] .labbar,body[data-chrome="live"] #desktop-theme,body[da
 .mg-soon{list-style:none;margin:0;padding:0;background:#fff;border:1px solid #e7e9ec;border-radius:16px}
 .mg-soon-row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid #e7e9ec}
 .mg-soon-row:first-child{border-top:0}
-.mg-soon-row .type-mark{flex:none}
+.mg-soon-dot{flex:none;width:10px;height:10px;border-radius:50%;background:#6a7078}
+.mg-soon-row[data-persona="ojisan"] .mg-soon-dot{background:#d8352a}
+.mg-soon-row[data-persona="ren"] .mg-soon-dot{background:#b98a1e}
+.mg-soon-row[data-persona="zero"] .mg-soon-dot{background:#2563c9}
+.mg-soon-main small,.mg-soon-side small{white-space:nowrap}
 .mg-soon-main{flex:1;min-width:0}
 .mg-soon-main b{display:block;font-size:16px;font-weight:800;color:#111315}
 .mg-soon-main small,.mg-soon-side small{display:block;font-size:12px;color:#6a7078;margin-top:2px}
