@@ -11,7 +11,7 @@ export const company = {
   email: 'support@clu-b.jp',
 };
 export const TBD = '（確認中）';
-const service = '週末競馬ノート（仮称）';
+const service = 'ウマヨミ（仮称）';
 const where = `〒${company.zip} ${company.address}`;
 const contact = `メール ${company.email}`;
 

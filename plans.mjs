@@ -25,7 +25,7 @@ export function plansPage(c) {
     <p class="pl-price"><b>${t.price}</b>${t.sub ? `<small>${t.sub}</small>` : ''}<em>${t.note}</em></p>
     <ul class="pl-points">${t.points.map(p => `<li>${p}</li>`).join('')}</ul>
     <p class="pl-schedule"><span>提供日</span>${t.schedule}</p>${t.go ? c.btn(t.go[0], t.go[1], 'secondary') : ''}</section>`).join('');
-  return `<div class="content inner-page pl-page">${c.routeBack('about', 'このサイトについてに戻る')}${c.innerHero('週末競馬ノート', '料金と商品', '無料の予想から、じっくり読む上位版まで。', 'guide')}${draft}${cards}
+  return `<div class="content inner-page pl-page">${c.routeBack('about', 'このサイトについてに戻る')}${c.innerHero('ウマヨミ', '料金と商品', '無料の予想から、じっくり読む上位版まで。', 'guide')}${draft}${cards}
     ${c.bar('どの商品でも同じこと')}<ul class="lg-list"><li>的中や利益を保証するものではありません。</li><li>結果は、どの商品でも的中・不的中の両方を掲載します。</li><li>情報料と馬券代は別です。</li><li>20歳以上の方向けです。</li></ul>
     ${c.btn('ホームへ戻る', 'home', 'secondary')}</div>`;
 }
