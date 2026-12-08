@@ -247,7 +247,7 @@ function upcomingRow(u) {
 export function summaryHtml(items, now = new Date(), upcoming = []) {
   const g = groupArticles(items, now);
   const tile = (k, label, n) => `<button type="button" class="mg-sum-tile" ${n ? `data-jump="mg-sum-${k}"` : 'disabled'}><b>${n}<small>本</small></b><span>${label}</span></button>`;
-  const tiles = groupInfo.map(([k, label]) => tile(k, label, g[k].length)).join('') + (upcoming.length ? tile('soon', '公開予定', upcoming.length) : '');
+  const tiles = groupInfo.map(([k, label]) => tile(k, k === 'free' ? '無料' : label, g[k].length)).join('') + (upcoming.length ? tile('soon', '公開予定', upcoming.length) : '');
   const section = (k, label, lead, n, body) => `<section class="mg-sum-group" id="mg-sum-${k}" tabindex="-1"><h2 class="mg-sum-heading">${label}<small>${n}本</small></h2><p class="mg-sum-lead">${lead}</p>${body}</section>`;
   const soon = upcoming.length ? section('soon', '公開予定', '公開の時刻になると、ここから読めるようになります。予定は変わることがあります。', upcoming.length, `<ul class="mg-soon">${upcoming.map(upcomingRow).join('')}</ul>`) : '';
   const [first, ...rest] = groupInfo.filter(([k]) => g[k].length).map(([k, label, lead]) => [k, section(k, label, lead, g[k].length, `<div class="race-list">${g[k].map(articleCard).join('')}</div>`)]);
