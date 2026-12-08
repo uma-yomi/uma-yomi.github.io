@@ -6,6 +6,8 @@ export const enabled = !!(config?.url && config?.anonKey);
 export const localPreview = !!config?.localPreview;
 // 本番記事モード：見本の12レースを出さず、記事管理から公開した記事だけで画面を構成する。
 export const managedOnly = enabled && config?.content === 'managed';
+// 決済代行会社のページ（クレジットカード／銀行振込）のURL。https のURLだけを受け付け、空なら「準備中」として扱う。
+export const paymentUrl = (() => { try { const u = new URL(String(config?.payment?.url || '')); return u.protocol === 'https:' ? u.href : ''; } catch { return ''; } })();
 const base = enabled ? String(config.url).replace(/\/$/, '') : '';
 const KEY = 'race-note-session';
 const listeners = new Set();

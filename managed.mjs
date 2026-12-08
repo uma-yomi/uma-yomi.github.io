@@ -93,6 +93,7 @@ function bodyHtml(a, race) {
 
 function lockedHtml(a, c) {
   const p = a.public, next = `article/${a.id}`;
+  const closed = a.sales_open === false && !!p.sales_close_at, payable = !!backend.paymentUrl && !isPremium(p);
   return `<div class="oj-price"><div><span>${isPremium(p) ? '上位版・この1レースの情報料' : 'この1レースの情報料'}</span>${isPremium(p) ? `<strong class="mg-premium-price">${premiumPrice}</strong><small>税込・設定案（値段は未確定）</small>` : `<strong>${Number(a.price?.amount_jpy || 0).toLocaleString('ja-JP')}<small>円</small></strong><small>税込・${esc(a.price?.note || '設定案')}</small>`}</div><ul><li>単発購入</li><li>自動更新なし</li><li>馬券代は別</li></ul></div>
     ${heading('01', '購入前に確認できること。')}
     <dl class="oj-terms"><div><dt>対象レース</dt><dd>${esc(raceLabel(p))}<small>${dateLabel(p.race_date)}</small></dd></div><div><dt>コース</dt><dd>${esc(courseLabel(p))}</dd></div><div><dt>発走</dt><dd>${esc(p.post_time)}</dd></div><div><dt>券種・点数</dt><dd>${esc(p.ticket_type)}・${p.points}点</dd></div><div><dt>馬券代の目安</dt><dd>${yen(p.budget_jpy)}<small>${p.points}点 × ${yen(p.unit_amount)}</small></dd></div><div><dt>販売締切</dt><dd>${timeLabel(p.sales_close_at) || '—'}</dd></div></dl>
@@ -100,7 +101,10 @@ function lockedHtml(a, c) {
     ${heading('02', '購入後に読める内容。')}
     <ul class="check-list"><li>買い目・点数・1点ごとの金額</li><li>30秒で読める結論と最大の懸念</li><li>選定理由、馬ごとの理由と懸念</li><li>想定展開・候補比較・外した理由・崩れる条件</li><li>結果と振り返り、公開・更新の履歴</li></ul>
     <p class="oj-micro">高い料金ほど当たりやすい、という商品ではありません。的中や利益を保証しません。</p>
-    <div class="oj-caution mg-locked" role="note"><b>${a.sales_open === false && p.sales_close_at ? '販売は終了しました' : '決済は準備中です'}</b><p>${a.sales_open === false && p.sales_close_at ? '購入済みの方は、ログインすると全文を読めます。' : 'まだ購入できません。決済の接続後、この画面から購入できるようになります。課金は発生しません。'}</p></div>
+    ${closed ? `<div class="oj-caution mg-locked" role="note"><b>販売は終了しました</b><p>購入済みの方は、ログインすると全文を読めます。</p></div>`
+      : payable ? `<div class="oj-caution mg-locked" role="note"><b>お支払いは決済代行会社のページで行います</b><p>クレジットカードと銀行振込に対応しています。お支払いの確認後に、全文を読めるようになります。</p></div>`
+      : `<div class="oj-caution mg-locked" role="note"><b>決済は準備中です</b><p>まだ購入できません。決済の接続後、この画面から購入できるようになります。課金は発生しません。</p></div>`}
+    ${c.preview || closed || isPremium(p) ? '' : `<button class="${payable ? 'cta-green' : 'secondary'} mg-pay" ${a.signed_in ? 'data-go' : 'data-auth'}="pay/${esc(a.id)}">${payable ? 'お支払いへ進む' : 'お支払い方法を確認する'}${c.icon('arrow')}</button>`}
     ${c.preview ? '' : a.signed_in ? `<p class="small">ログイン中のアカウントには、この記事の閲覧権限がありません。</p>` : `<button class="secondary" data-auth="${esc(next)}" data-auth-mode="signin">購入済みの方はログイン${c.icon('arrow')}</button><p class="small">ログイン後、この記事に戻ります。</p>`}`;
 }
 
