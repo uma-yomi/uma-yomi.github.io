@@ -222,6 +222,30 @@ export async function mountArticlePage(root, id, c) {
   });
 }
 
+// 「予想」ページのまとめ。サーバーが返した一覧を、読む人の目的ごとに分けて並べる（権限の判定はサーバーの readable をそのまま使う）。
+// 分け方：購入済み（読める有料）→ レース後（結果あり・発走後）→ 無料 → 販売中 → それ以外（販売終了）はレース後と同じ欄へ。
+const at = (value, fallback = NaN) => { if (!value) return fallback; const t = new Date(/[zZ]|[+-]\d{2}:?\d{2}$/.test(value) ? value : value + (value.length === 16 ? ':00' : '') + '+09:00').getTime(); return Number.isNaN(t) ? fallback : t; };
+export function groupArticles(items, now = new Date()) {
+  const t = now.getTime(), g = {owned: [], free: [], onsale: [], ended: []};
+  for (const x of items) {
+    const p = x.public || {}, paid = p.access === 'paid';
+    const over = !!x.result || at(p.race_date && p.post_time ? `${p.race_date}T${p.post_time}` : '') <= t;
+    if (paid && x.readable) g.owned.push(x);
+    else if (over) g.ended.push(x);
+    else if (!paid) g.free.push(x);
+    else if (at(p.sales_close_at) > t) g.onsale.push(x);
+    else g.ended.push(x);
+  }
+  return g;
+}
+const groupInfo = [['free', '無料で読める', 'これからのレース。登録なしで読めます。'], ['onsale', '販売中', 'これからのレースの有料予想です。'], ['owned', '購入済み', 'ログイン中のアカウントで読める有料予想です。'], ['ended', 'レース後', '発走後・販売終了の予想です。結果が出たものは結果も載せています。']];
+export function summaryHtml(items, now = new Date()) {
+  const g = groupArticles(items, now);
+  const tiles = groupInfo.map(([k, label]) => `<button type="button" class="mg-sum-tile" ${g[k].length ? `data-jump="mg-sum-${k}"` : 'disabled'}><b>${g[k].length}<small>本</small></b><span>${label}</span></button>`).join('');
+  const sections = groupInfo.filter(([k]) => g[k].length).map(([k, label, lead]) => `<section class="mg-sum-group" id="mg-sum-${k}" tabindex="-1"><h2 class="mg-sum-heading">${label}<small>${g[k].length}本</small></h2><p class="mg-sum-lead">${lead}</p><div class="race-list">${g[k].map(articleCard).join('')}</div></section>`).join('');
+  return `<div class="mg-sum" role="group" aria-label="公開中の予想のまとめ">${tiles}</div>${sections}`;
+}
+
 export function listPage(c) {
   return `<div class="content inner-page">${c.innerHero(c.real ? '無料予想は登録なしで読めます' : '記事管理から公開した記事', c.real ? '公開中の予想' : '公開中の記事', c.real ? '気になるレースから、お選びください。' : '無料予想は、登録しなくても読めます。')}<div id="mg-list">${loading}</div></div>`;
 }
@@ -231,7 +255,8 @@ export async function mountList(root, c) {
   try {
     const items = (await backend.rpc('list_articles')).filter(x => x.public.market === c.market());
     if (!box.isConnected) return;
-    box.innerHTML = items.length ? `<div class="race-list">${items.map(articleCard).join('')}</div><p class="small">${c.real && !c.localPreview ? '価格は設定案です。決済は未接続で、課金はありません。' : '検証環境の記事です。レース・予想は仮データ、価格は設定案です。'}</p>`
+    const note = `<p class="small">${backend.paymentUrl ? '価格は設定案です。お支払いは決済代行会社のページで行います。' : c.real && !c.localPreview ? '価格は設定案です。決済は未接続で、課金はありません。' : '検証環境の記事です。レース・予想は仮データ、価格は設定案です。'}</p>`;
+    box.innerHTML = items.length ? summaryHtml(items, new Date()) + note
       : `<div class="empty"><b>公開中の記事はまだありません</b><p>${c.market() === 'local' ? '地方競馬' : '中央競馬'}の記事を公開すると、ここに表示されます。</p></div>`;
   } catch (error) { if (box.isConnected) box.innerHTML = failed(error.message, c); }
 }
