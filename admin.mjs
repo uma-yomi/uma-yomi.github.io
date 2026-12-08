@@ -357,7 +357,7 @@ async function detail(box, id, c) {
         const revised = !!a.published, late = afterPost() || ['hit', 'miss'].includes(a.result?.status);
         const pub = a.draft.publish_at && Date.parse(a.draft.publish_at + ':00+09:00') > Date.now() && !(a.published && !a.published.scheduled);
         blocks.push(actionForm('publish', revised ? '改訂を公開する' : '公開する',
-          `<p>${pub ? `<b>公開予約：${timeLabel(a.draft.publish_at)}</b> に公開されます。それまで読者には表示されません。` : '<b>この操作と同時に公開</b>されます。'}</p>
+          `<p>${pub ? `<b>公開予約：${timeLabel(a.draft.publish_at)}</b> に公開されます。それまで読者には、日付・レース名・区分と公開予定の時刻だけが「公開予定」として表示されます（題名・本文は表示されません）。` : '<b>この操作と同時に公開</b>されます。'}</p>
            ${late ? '<p class="ad-warn">発走時刻を過ぎている、または結果が登録済みです。「発走後の更新」として公開履歴に表示されます。事前の予想は以前の版として残ります。</p>' : ''}
            ${revised || late ? reasonField('改訂・公開の理由', '読者が見る公開履歴に表示されます。') : ''}
            <p class="small">確認依頼：${esc(a.submitted_by || '')} ${timeLabel(a.submitted_at)}</p>`, revised ? '改訂を公開する' : '公開する', 'cta-green ad-publish'));

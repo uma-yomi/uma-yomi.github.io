@@ -285,3 +285,14 @@ body[data-chrome="live"] .labbar,body[data-chrome="live"] #desktop-theme,body[da
 .mg-sum-heading{display:flex;align-items:baseline;gap:8px;font:700 17px/1.4 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color:#111315;margin:28px 0 2px}
 .mg-sum-heading small{font-size:12px;font-weight:700;color:#6a7078}
 .mg-sum-lead{font-size:12.5px;color:#6a7078;margin:0 0 12px;line-height:1.7}
+.mg-sum.mg-sum-5{grid-template-columns:repeat(5,1fr);gap:6px}
+.mg-sum-5 .mg-sum-tile b{font-size:20px}
+.mg-sum-5 .mg-sum-tile span{font-size:10px}
+.mg-soon{list-style:none;margin:0;padding:0;background:#fff;border:1px solid #e7e9ec;border-radius:16px}
+.mg-soon-row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid #e7e9ec}
+.mg-soon-row:first-child{border-top:0}
+.mg-soon-row .type-mark{flex:none}
+.mg-soon-main{flex:1;min-width:0}
+.mg-soon-main b{display:block;font-size:16px;font-weight:800;color:#111315}
+.mg-soon-main small,.mg-soon-side small{display:block;font-size:12px;color:#6a7078;margin-top:2px}
+.mg-soon-side{flex:none;text-align:right}

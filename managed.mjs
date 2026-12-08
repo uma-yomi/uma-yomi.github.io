@@ -239,11 +239,23 @@ export function groupArticles(items, now = new Date()) {
   return g;
 }
 const groupInfo = [['free', '無料で読める', 'これからのレース。登録なしで読めます。'], ['onsale', '販売中', 'これからのレースの有料予想です。'], ['owned', '購入済み', 'ログイン中のアカウントで読める有料予想です。'], ['ended', 'レース後', '発走後・販売終了の予想です。結果が出たものは結果も載せています。']];
-export function summaryHtml(items, now = new Date()) {
+// upcoming = list_upcoming の結果（公開予約した記事の、日付・レース名・区分・公開予定の時刻だけ）。記事へのリンクは出さない。
+function upcomingRow(u) {
+  const t = typeOf(u), paid = u.access === 'paid';
+  return `<li class="mg-soon-row" data-persona="${t.persona}"><span class="type-mark" data-persona="${t.persona}" aria-hidden="true">${t.mark}</span><span class="mg-soon-main"><b>${esc(raceLabel(u))}</b><small>${dateLabel(u.race_date)}・${esc(t.name)}</small></span><span class="mg-soon-side"><span class="badge ${paid ? '' : 'free'}">${paid ? (u.tier === 'premium' ? '有料・上位版' : '有料') : '無料'}</span><small>${timeLabel(u.visible_from)} 公開予定</small></span></li>`;
+}
+export function summaryHtml(items, now = new Date(), upcoming = []) {
   const g = groupArticles(items, now);
-  const tiles = groupInfo.map(([k, label]) => `<button type="button" class="mg-sum-tile" ${g[k].length ? `data-jump="mg-sum-${k}"` : 'disabled'}><b>${g[k].length}<small>本</small></b><span>${label}</span></button>`).join('');
-  const sections = groupInfo.filter(([k]) => g[k].length).map(([k, label, lead]) => `<section class="mg-sum-group" id="mg-sum-${k}" tabindex="-1"><h2 class="mg-sum-heading">${label}<small>${g[k].length}本</small></h2><p class="mg-sum-lead">${lead}</p><div class="race-list">${g[k].map(articleCard).join('')}</div></section>`).join('');
-  return `<div class="mg-sum" role="group" aria-label="公開中の予想のまとめ">${tiles}</div>${sections}`;
+  const tile = (k, label, n) => `<button type="button" class="mg-sum-tile" ${n ? `data-jump="mg-sum-${k}"` : 'disabled'}><b>${n}<small>本</small></b><span>${label}</span></button>`;
+  const tiles = groupInfo.map(([k, label]) => tile(k, label, g[k].length)).join('') + (upcoming.length ? tile('soon', '公開予定', upcoming.length) : '');
+  const section = (k, label, lead, n, body) => `<section class="mg-sum-group" id="mg-sum-${k}" tabindex="-1"><h2 class="mg-sum-heading">${label}<small>${n}本</small></h2><p class="mg-sum-lead">${lead}</p>${body}</section>`;
+  const soon = upcoming.length ? section('soon', '公開予定', '公開の時刻になると、ここから読めるようになります。予定は変わることがあります。', upcoming.length, `<ul class="mg-soon">${upcoming.map(upcomingRow).join('')}</ul>`) : '';
+  const [first, ...rest] = groupInfo.filter(([k]) => g[k].length).map(([k, label, lead]) => [k, section(k, label, lead, g[k].length, `<div class="race-list">${g[k].map(articleCard).join('')}</div>`)]);
+  // 並び：無料・販売中・購入済み →（公開予定）→ レース後。
+  const body = [first, ...rest].filter(Boolean), i = body.findIndex(([k]) => k === 'ended');
+  const html = body.map(([, h]) => h);
+  html.splice(i < 0 ? html.length : i, 0, soon);
+  return `<div class="mg-sum${upcoming.length ? ' mg-sum-5' : ''}" role="group" aria-label="公開中の予想のまとめ">${tiles}</div>${html.join('')}`;
 }
 
 export function listPage(c) {
@@ -253,10 +265,12 @@ export async function mountList(root, c) {
   const box = root.querySelector('#mg-list');
   if (!box) return;
   try {
-    const items = (await backend.rpc('list_articles')).filter(x => x.public.market === c.market());
+    // 公開予定は補助の情報。取れなくても、公開中の一覧はそのまま表示する。
+    const [all, soon] = await Promise.all([backend.rpc('list_articles'), backend.rpc('list_upcoming').catch(() => [])]);
+    const items = all.filter(x => x.public.market === c.market()), upcoming = (Array.isArray(soon) ? soon : []).filter(x => x.market === c.market());
     if (!box.isConnected) return;
     const note = `<p class="small">${backend.paymentUrl ? '価格は設定案です。お支払いは決済代行会社のページで行います。' : c.real && !c.localPreview ? '価格は設定案です。決済は未接続で、課金はありません。' : '検証環境の記事です。レース・予想は仮データ、価格は設定案です。'}</p>`;
-    box.innerHTML = items.length ? summaryHtml(items, new Date()) + note
+    box.innerHTML = items.length || upcoming.length ? summaryHtml(items, new Date(), upcoming) + note
       : `<div class="empty"><b>公開中の記事はまだありません</b><p>${c.market() === 'local' ? '地方競馬' : '中央競馬'}の記事を公開すると、ここに表示されます。</p></div>`;
   } catch (error) { if (box.isConnected) box.innerHTML = failed(error.message, c); }
 }
