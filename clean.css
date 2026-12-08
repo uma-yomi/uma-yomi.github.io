@@ -90,8 +90,64 @@ body[data-theme="04"] .oj-article .oj-summary>div>span{background:#f1f2f4;color:
 body[data-theme="04"] .oj-article .oj-summary>div>b{font-size:13px;color:var(--c-sub);letter-spacing:.06em}
 body[data-theme="04"] .oj-article .oj-summary>p{font-size:17px;font-weight:700;line-height:1.8;padding:10px 18px 6px}
 body[data-theme="04"] .oj-article .oj-summary>small{padding-left:18px;padding-right:18px}
-body[data-theme="04"] .oj-article .oj-heading{background:none;border:0;color:var(--c-ink);font:800 20px/1.4 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;margin:36px 0 14px;padding:0;box-shadow:none}
-body[data-theme="04"] .oj-article .oj-heading>span{background:none;color:var(--c-sub);font-size:12px;font-weight:700;letter-spacing:.1em;border:0;padding:0;min-width:0}
+body[data-theme="04"] .oj-page .oj-heading{background:none;border:0;color:var(--c-ink);font:800 20px/1.4 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;margin:36px 0 14px;padding:0;box-shadow:none}
+body[data-theme="04"] .oj-page .oj-heading>span{background:none;color:var(--c-sub);font-size:12px;font-weight:700;letter-spacing:.1em;border:0;padding:0;min-width:0}
 body[data-theme="04"] .oj-article .ticket,body[data-theme="04"] .oj-article .result-receipt,body[data-theme="04"] .oj-article .horse-id{background:#fff;border:1px solid var(--c-line);border-radius:16px;box-shadow:none}
 body[data-theme="04"] .oj-article .horse-tap-guide{background:#f1f2f4;border:0;border-radius:12px;color:var(--c-sub)}
 body[data-theme="04"] .oj-article .result-receipt{padding:0 18px 14px}
+
+/* ロゴのマーク：黒い角丸に「ウ」 */
+body[data-theme="04"] .brand i{flex:none;width:30px;height:30px;border-radius:9px;background:var(--c-ink);display:grid;place-items:center;transform:none;border:0;box-shadow:none}
+body[data-theme="04"] .brand i::before{all:unset;content:"ウ";color:#fff;font:800 16px/1 "Hiragino Sans","Noto Sans JP",sans-serif}
+body[data-theme="04"] .brand i::after{display:none}
+
+/* ホームの箱：予想の提供、3つの予想タイプ、会員登録 */
+body[data-theme="04"] .mh-provider{background:#fff;padding:18px}
+body[data-theme="04"] .mh-provider>span{background:none;color:var(--c-sub);padding:0;font-size:12px;font-weight:700;letter-spacing:.1em}
+body[data-theme="04"] .mh-provider>b{display:block;font:800 17px/1.5 "Hiragino Sans","Noto Sans JP",sans-serif;color:var(--c-ink);margin:6px 0 4px}
+body[data-theme="04"] .mh-provider>p{color:var(--c-sub);font-size:13px}
+body[data-theme="04"] .cast-home{background:#fff;padding:18px}
+body[data-theme="04"] .cast-home>header>span{color:var(--c-sub);font-size:12px;font-weight:700;letter-spacing:.1em}
+body[data-theme="04"] .cast-home>header>h2{font:800 17px/1.5 "Hiragino Sans","Noto Sans JP",sans-serif;color:var(--c-ink);margin:4px 0 12px}
+body[data-theme="04"] .cast-home>p{color:var(--c-sub)}
+body[data-theme="04"] .cast-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:none;border:0;padding:0}
+body[data-theme="04"] .cast-tabs button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:0;padding:12px;background:#fff;border:1px solid var(--c-line);border-radius:12px;box-shadow:none;color:var(--c-ink);text-align:left}
+body[data-theme="04"] .cast-tabs button[aria-current=page]{border:1.5px solid var(--c-ink)}
+body[data-theme="04"] .cast-tabs button b{font-size:12.5px;font-weight:700;line-height:1.45;color:var(--c-ink)}
+body[data-theme="04"] .cast-tabs .type-mark{flex:none;width:10px!important;height:10px!important;min-width:0!important;min-height:0;padding:0!important;border:0;border-radius:50%;font-size:0;box-shadow:none;background:#d8352a}
+body[data-theme="04"] .cast-tabs .type-mark[data-persona="ren"]{background:#b98a1e}
+body[data-theme="04"] .cast-tabs .type-mark[data-persona="zero"]{background:#2563c9}
+body[data-theme="04"] .registration-box{background:#fff}
+body[data-theme="04"] .registration-box .registration-lead{color:var(--c-sub);font-size:12.5px;font-weight:600;text-shadow:none}
+body[data-theme="04"] .registration-box .cta-green{box-shadow:none;border:0;text-shadow:none}
+body[data-theme="04"] .registration-box .cta-green .cta-chat{display:none}
+
+/* タイプ紹介のページ：絵をやめて、文字で説明する */
+body[data-theme="04"] .cast-hub,body[data-theme="04"] .cast-profile{padding-left:20px;padding-right:20px}
+body[data-theme="04"] .cast-profile .oj-body{padding-left:0;padding-right:0}
+body[data-theme="04"] .cast-art-link,body[data-theme="04"] .cast-profile .oj-hero{display:none}
+body[data-theme="04"] .cast-heading{background:none;border:0;padding:8px 0 16px;text-align:left}
+body[data-theme="04"] .cast-heading>span{color:var(--c-sub);font-size:12px;font-weight:700;letter-spacing:.1em;background:none;padding:0}
+body[data-theme="04"] .cast-heading>h1{font:800 26px/1.35 "Hiragino Sans","Noto Sans JP",sans-serif;color:var(--c-ink);margin:6px 0}
+body[data-theme="04"] .cast-heading>p{color:var(--c-sub)}
+body[data-theme="04"] .cast-hub-list{gap:12px;margin-top:16px}
+body[data-theme="04"] .cast-card{background:#fff;border:1px solid var(--c-line);border-radius:16px;box-shadow:none;overflow:hidden}
+body[data-theme="04"] .cast-card .cast-card-copy{padding:18px}
+body[data-theme="04"] .cast-role{display:inline-block;background:none;border:0;padding:0;color:var(--c-ink);font-size:16px;font-weight:800}
+body[data-theme="04"] .cast-card[data-persona] .cast-role::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:#d8352a}
+body[data-theme="04"] .cast-card[data-persona="ren"] .cast-role::before{background:#b98a1e}
+body[data-theme="04"] .cast-card[data-persona="zero"] .cast-role::before{background:#2563c9}
+body[data-theme="04"] .type-points li{background:#f1f2f4;border:0;border-radius:999px;color:var(--c-ink)}
+body[data-theme="04"] .cast-promise{background:none;border:0;padding:8px 0 0}
+body[data-theme="04"] .cast-promise>h2{font:800 26px/1.35 "Hiragino Sans","Noto Sans JP",sans-serif;color:var(--c-ink);margin:6px 0 10px}
+body[data-theme="04"] .cast-promise>p{color:var(--c-sub)}
+body[data-theme="04"] .oj-values>div{background:#fff;border:1px solid var(--c-line);border-radius:16px;box-shadow:none}
+body[data-theme="04"] .oj-values>div>span{background:none;color:var(--c-sub);border:0;font-weight:700}
+body[data-theme="04"] .cast-disclosure{background:#f1f2f4;border:0;border-radius:12px;color:var(--c-sub)}
+body[data-theme="04"] .cast-hub-list{padding-left:0;padding-right:0}
+body[data-theme="04"] .cast-card .cast-actions{display:block}
+body[data-theme="04"] .cast-card .cast-actions button{width:100%}
+body[data-theme="04"] .type-points li{background:none;border-radius:0}
+body[data-theme="04"] #mh-type-root>.cast-tabs{margin:4px 20px 20px}
+body[data-theme="04"] .cast-tabs button[aria-current=page]{outline:0;box-shadow:none;background:#fff}
+body[data-theme="04"] .oj-values{display:grid;gap:8px}
