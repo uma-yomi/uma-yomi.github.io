@@ -158,3 +158,42 @@ body[data-theme="04"] .registration-box .cta-green{position:relative;justify-con
 body[data-theme="04"] .registration-box .cta-green>span:not(.cta-chat){flex:1;text-align:center}
 body[data-theme="04"] .registration-box .cta-green>span:not(.cta-chat)>small,body[data-theme="04"] .registration-box .cta-green>span:not(.cta-chat)>b{display:block;text-align:center}
 body[data-theme="04"] .registration-box .cta-green>svg{position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+
+/* 細かいずれの修正（2026-12-08 ユーザー指摘「買い目と予算を、確認。とかのデザインがちょっとずれて」） */
+body[data-theme="04"] .oj-page .oj-heading{display:flex;align-items:baseline;gap:10px}
+body[data-theme="04"] .oj-page .oj-heading>span{display:inline;flex:none;width:auto;height:auto;min-width:0;font:700 13px/1 "Helvetica Neue",Arial,"Hiragino Sans",sans-serif;letter-spacing:.08em}
+body[data-theme="04"] .oj-article .cast-strip em{white-space:nowrap;margin-left:auto;font-style:normal}
+body[data-theme="04"] .oj-article .analysis-lead{font-weight:500;line-height:1.8}
+body[data-theme="04"] .oj-article .ticket .horse-id{background:none;border:0;border-radius:0;padding:4px 0 6px}
+body[data-theme="04"] .oj-article .ticket .bet-pair{padding:12px 0}
+body[data-theme="04"] .oj-article .frame-guide{background:#fff;border:1px solid var(--c-line);border-radius:16px}
+body[data-theme="04"] .oj-article .mg-horses{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body[data-theme="04"] .oj-article .mg-horses .horse-id{padding:14px 8px;margin:0}
+body[data-theme="04"] .oj-article .cast-strip em{flex:none;width:auto;max-width:none;text-align:right}
+body[data-theme="04"] .oj-article .result-receipt .oj-heading{margin-top:18px}
+body[data-theme="04"] .oj-article .result-receipt .result-status{border:0;border-radius:12px}
+
+/* 中のページ（結果・料金・マイページ・このサイトについて）：余白と色をホームにそろえる */
+body[data-theme="04"] .content.inner-page:not(.ad-page){background:var(--c-bg);padding-left:20px;padding-right:20px}
+body[data-theme="04"] .inner-page:not(.ad-page) .back-link{background:none;border:0;margin-left:-20px;margin-right:-20px;padding-left:20px;color:var(--c-sub)}
+body[data-theme="04"] .inner-page:not(.ad-page) .page-masthead{background:none;border:0;margin-left:0;margin-right:0;padding:8px 0 16px}
+body[data-theme="04"] .inner-page:not(.ad-page) .page-masthead>span{background:none;color:var(--c-sub);padding:0;font-size:12px;font-weight:700;letter-spacing:.1em}
+body[data-theme="04"] .inner-page:not(.ad-page) .page-masthead>h1{font:800 26px/1.35 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color:var(--c-ink);margin:6px 0}
+body[data-theme="04"] .inner-page:not(.ad-page) .page-masthead>p{color:var(--c-sub);font-weight:500}
+body[data-theme="04"] .lg-draft{background:#fff;border:1px solid var(--c-line);border-left:4px solid var(--c-ink);border-radius:12px;margin-left:0;margin-right:0}
+body[data-theme="04"] .lg-draft b{color:var(--c-ink)}
+body[data-theme="04"] .pl-card{margin-left:0;margin-right:0;padding:18px}
+body[data-theme="04"] .pl-card .pl-label{background:var(--c-ink);border-radius:6px}
+body[data-theme="04"] .pl-card .pl-status{border-color:var(--c-line);color:var(--c-sub)}
+body[data-theme="04"] .pl-card .pl-status.on{border-color:#bfe8cf;background:#e3f7eb;color:#007a37}
+body[data-theme="04"] .pl-card .pl-price b{color:var(--c-ink)}
+body[data-theme="04"] .pl-card .pl-schedule{border-color:var(--c-line)}
+body[data-theme="04"] .mh-tally>span,body[data-theme="04"] .mh-result{border:1px solid var(--c-line);border-radius:14px;background:#fff}
+body[data-theme="04"] .mh-result .mh-result-status{border-radius:999px}
+body[data-theme="04"] .mh-result .mh-result-status.hit{background:var(--c-ink);color:#fff;border-color:var(--c-ink)}
+body[data-theme="04"] .inner-page:not(.ad-page) .detail-bar{display:flex;align-items:baseline;gap:10px;font:800 18px/1.4 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color:var(--c-ink);margin:32px 0 12px}
+body[data-theme="04"] .inner-page:not(.ad-page) .detail-bar::after{display:none}
+body[data-theme="04"] .inner-page:not(.ad-page) .detail-bar>span{display:inline;flex:none;width:auto;height:auto;min-width:0;padding:0;background:none;border:0;box-shadow:none;color:var(--c-sub);font:700 13px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.08em}
+body[data-theme="04"] .catalog-card>.cast-strip{grid-column:1/3}
+body[data-theme="04"] .catalog-card>.catalog-status>span:last-child{grid-column:1/-1;grid-row:2;margin-top:10px;overflow:visible;text-overflow:clip}
+body[data-theme="04"] .catalog-card>.catalog-race-copy{padding-top:2px}
