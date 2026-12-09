@@ -99,7 +99,11 @@ export function accountPage(route, c) {
     return `<div class="content inner-page ac-page">${c.innerHero('リンクを確認できませんでした', 'リンクの期限切れ', '有効期限が切れているか、すでに使用されたリンクです。')}
       <div class="status-card"><p>登録が済んでいる場合は、そのままログインできます。</p></div>${c.btn('ログイン画面へ', 'login/signin', 'primary')}${c.btn('パスワードを再設定する', 'account/reset', 'secondary')}${c.btn('確認メールを送り直す', 'login', 'secondary')}</div>`;
   }
-  return `<div class="content inner-page ac-page"><div class="status-card" role="status"><b>確認しています…</b><p>そのままお待ちください。</p></div></div>`;
+  if (sub === 'confirming') return `<div class="content inner-page ac-page"><div class="status-card" role="status"><b>確認しています…</b><p>そのままお待ちください。</p></div></div>`;
+  // 行き先の指定が無い・知らない場合（#/account を直接開いたときなど）は、待ち画面で止めずに次の行き先を出す。
+  return backend.isSignedIn()
+    ? `<div class="content inner-page ac-page">${c.innerHero('会員メニュー', 'ログイン済みです', esc(backend.email()))}${c.btn('マイページへ', 'mypage', 'cta-green')}</div>`
+    : `<div class="content inner-page ac-page">${c.innerHero('会員メニュー', 'ログインが必要です')}${c.btn('ログイン画面へ', 'login/signin', 'primary')}${c.btn('無料会員登録はこちら', 'login', 'secondary')}</div>`;
 }
 
 function showError(form, id, message) {
