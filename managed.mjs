@@ -58,7 +58,7 @@ const photos = {ojisan: 'race', ren: 'paddock', zero: 'desk'};
 // 本命＝夜のレース、穴馬＝土を蹴る暗い金茶のレース、データ＝夜のパドックの馬。いずれも既存の生成イメージ。
 const bannerPhotos = {ojisan: ['07-race', '11-race'], ren: ['10-race', '10-paddock'], zero: ['07-paddock', '11-paddock']};
 // 無料記事は、明るい昼の写真＋緑と白（2026-12-09 ユーザーが見本3案からAを選択）。有料は暗い写真＋金色のまま。
-const freePhotos = {ojisan: ['04-race', '12-race'], ren: ['04-paddock'], zero: ['12-paddock']};
+const freePhotos = {ojisan: ['04-race', '12-race'], ren: ['04-paddock', '14-paddock', '14-gate'], zero: ['12-paddock', '14-track', '14-profile']};
 // 同じタイプの記事に同じ写真が並びにくいよう、レース（日付・競馬場・番号）ごとに決まった1枚を選ぶ。開くたびに変わることはない。
 export function bannerPhoto(p) {
   const list = (p?.access !== 'paid' ? freePhotos : bannerPhotos)[typeOf(p).persona] || bannerPhotos.ojisan;
