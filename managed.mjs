@@ -69,13 +69,15 @@ export function bannerText(p) {
   const date = m ? `${m[1]}年${+m[2]}月${+m[3]}日（${wd[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()]}）` : '';
   const place = venue ? (/競馬場$/.test(venue) ? venue : venue + '競馬場') : '';
   const name = String(p?.race_name || '').trim();
-  return {title: `${name || `${venue}${n}` || 'レース'}予想`, sub: [date, [place, n].filter(Boolean).join('・')].filter(Boolean).join('｜'), kind: p?.access === 'paid' ? '有料予想' : '無料予想'};
+  const race = `${name || `${venue}${n}` || 'レース'}予想`, copy = String(p?.banner_copy || '').trim().slice(0, 20);
+  // 見出し文（編集者が入力）があればそれを大きく出し、レース名は上に小さく添える。
+  return {title: copy || race, over: copy ? race : '', sub: [date, [place, n].filter(Boolean).join('・')].filter(Boolean).join('｜'), kind: p?.access === 'paid' ? '有料予想' : '無料予想'};
 }
 export function raceBanner(p, where = '') {
   const t = typeOf(p), b = bannerText(p), file = photos[t.persona] || photos.ojisan;
   // 題名が長いほど字を小さくして1行に収める（半角は0.6字として数える）。
   const em = [...b.title].reduce((s, ch) => s + (/[ -~]/.test(ch) ? 0.6 : 1), 0), size = Math.max(5, Math.min(13, 88 / em)).toFixed(1);
-  return `<span class="mg-banner${where ? ' mg-banner-' + where : ''}" data-persona="${t.persona}" role="img" aria-label="${esc(`${b.title}　${b.sub}　${b.kind}・${t.name}`)}"><img src="assets/opt/04-${file}.jpg" alt="" width="800" height="533" loading="lazy" decoding="async"><span class="mg-bn-chip"><i></i>${b.kind}・${t.name}</span><span class="mg-bn-title" style="font-size:${size}cqw">${esc(b.title)}</span>${b.sub ? `<span class="mg-bn-sub">${esc(b.sub)}</span>` : ''}</span>`;
+  return `<span class="mg-banner${where ? ' mg-banner-' + where : ''}" data-persona="${t.persona}" role="img" aria-label="${esc(`${b.over ? b.over + '　' : ''}${b.title}　${b.sub}　${b.kind}・${t.name}`)}"><img src="assets/opt/04-${file}.jpg" alt="" width="800" height="533" loading="lazy" decoding="async"><span class="mg-bn-chip"><i></i>${b.kind}・${t.name}</span>${b.over ? `<span class="mg-bn-over">${esc(b.over)}</span>` : ''}<span class="mg-bn-title" style="font-size:${size}cqw">${esc(b.title)}</span>${b.sub ? `<span class="mg-bn-sub">${esc(b.sub)}</span>` : ''}</span>`;
 }
 
 export function articleCard(item) {

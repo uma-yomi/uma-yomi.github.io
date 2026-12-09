@@ -98,7 +98,7 @@ async function list(box, c) {
 }
 
 // ---- 編集 ----
-const blank = () => ({market: 'central', race_date: '', venue: '', race_number: null, race_name: '', surface: '芝', distance_m: null, post_time: '', type: 'solid', access: 'free',
+const blank = () => ({market: 'central', race_date: '', venue: '', race_number: null, race_name: '', banner_copy: '', surface: '芝', distance_m: null, post_time: '', type: 'solid', access: 'free',
   title: '', summary: '', publish_at: '', sales_close_at: '', ticket_type: '馬連', unit_amount: 600, viewpoints: '', conclusion: '', bets: [], reasons: ['', '', ''], concern: '',
   horses: [{}, {}, {}], scenario: '', comparison: '', excluded: '', break_conditions: '', references: [{}]});
 const field = (name, label, control, {hint = '', required = true, cls = ''} = {}) => `<div class="ad-field ${cls}" data-field="${name}"><label for="ad-${name}">${label}${required ? '' : '<em>任意</em>'}</label>${control}${hint ? `<small>${hint}</small>` : ''}<p class="ad-error" role="alert" hidden></p></div>`;
@@ -132,6 +132,7 @@ function formHtml(d) {
       <p class="small">ここは有料記事でも、だれでも見られます。買い目の核心は書かないでください。</p>
       ${field('title', 'タイトル', input('title', d.title))}
       ${field('summary', '概要', area('summary', d.summary, 3), {hint: 'なぜこのレースか、を短く。'})}
+      ${field('banner_copy', 'バナーの見出し', input('banner_copy', d.banner_copy, 'maxlength="20" placeholder="例：このコース勝率40％！"'), {required: false, hint: '馬の写真の上に、金色の大きな文字で出ます（20文字まで）。空欄ならレース名を出します。数字は、出馬表などで確認できる事実だけを書いてください。的中や利益を保証する言葉（必ず・絶対・確実など）は使えません。'})}
       <div class="ad-grid">${field('ticket_type', '券種', input('ticket_type', d.ticket_type, 'placeholder="例：馬連"'))}${field('unit_amount', '1点の金額（円）', input('unit_amount', d.unit_amount, 'inputmode="numeric"'), {hint: '100円単位'})}</div>
       ${field('viewpoints', '選定の着眼点', area('viewpoints', d.viewpoints, 3), {cls: 'ad-paid', hint: '購入前に「どんな判断材料が増えるか」を伝えます。'})}
     </fieldset>
@@ -171,7 +172,7 @@ function collect(form) {
   return {
     market: v('market'), race_date: v('race_date'), venue: v('venue'), race_number: num('race_number'), race_name: v('race_name'),
     surface: v('surface'), distance_m: num('distance_m'), post_time: v('post_time'), type: v('type'), access,
-    title: v('title'), summary: v('summary'), publish_at: v('publish_at'), sales_close_at: access === 'paid' ? v('sales_close_at') : '', ...(access === 'paid' ? {tier: v('tier') === 'premium' ? 'premium' : 'standard'} : {}),
+    title: v('title'), summary: v('summary'), banner_copy: v('banner_copy'), publish_at: v('publish_at'), sales_close_at: access === 'paid' ? v('sales_close_at') : '', ...(access === 'paid' ? {tier: v('tier') === 'premium' ? 'premium' : 'standard'} : {}),
     ticket_type: v('ticket_type'), unit_amount: num('unit_amount'), viewpoints: v('viewpoints'), conclusion: v('conclusion'),
     bets: v('bets').split(/[\n,、]+/).map(line => line.trim()).filter(Boolean).map(line => line.split(/[-－ー―→>\s]+/).filter(Boolean).map(x => /^\d+$/.test(x) ? Number(x) : 0)),
     reasons: [...form.querySelectorAll('[data-reason]')].map(x => x.value.trim()).filter(Boolean), concern: v('concern'),

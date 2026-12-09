@@ -314,3 +314,4 @@ body[data-theme="04"] .mg-banner[data-persona="ren"] .mg-bn-chip i{background:#e
 body[data-theme="04"] .mg-banner[data-persona="zero"] .mg-bn-chip i{background:#4d8df0}
 body[data-theme="04"] .oj-article .mg-banner-article{margin:14px 0 4px}
 body[data-theme="04"] .catalog-card>.mg-banner-card{grid-column:1/-1;margin:12px 0 0}
+body[data-theme="04"] .mg-bn-over{display:block;margin-bottom:.6cqw;font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;font-size:4.6cqw;font-weight:800;letter-spacing:.08em;color:#fff;text-shadow:0 1px 4px #000,0 0 2px #000}
