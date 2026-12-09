@@ -59,10 +59,29 @@ export function typePhoto(p, where = '') {
   return `<img class="mg-photo${where ? ' mg-photo-' + where : ''}" src="assets/opt/04-${file}.jpg" alt="" width="800" height="533" loading="lazy" decoding="async">`;
 }
 
+// 記事ごとのバナー（公開サイト用）。2026-12-09 のユーザー指示（添付の見本）による。
+// 暗くした写真の上に、レース名を金色で大きく、その下に日付・競馬場・レース番号を出す。
+// 文字は記事の登録内容から自動で作る。的中額・あおり文句など、記事に無い内容は載せない。
+const wd = ['日', '月', '火', '水', '木', '金', '土'];
+export function bannerText(p) {
+  const venue = String(p?.venue || '').trim(), n = p?.race_number ? `${p.race_number}R` : '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(p?.race_date || ''));
+  const date = m ? `${m[1]}年${+m[2]}月${+m[3]}日（${wd[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()]}）` : '';
+  const place = venue ? (/競馬場$/.test(venue) ? venue : venue + '競馬場') : '';
+  const name = String(p?.race_name || '').trim();
+  return {title: `${name || `${venue}${n}` || 'レース'}予想`, sub: [date, [place, n].filter(Boolean).join('・')].filter(Boolean).join('｜'), kind: p?.access === 'paid' ? '有料予想' : '無料予想'};
+}
+export function raceBanner(p, where = '') {
+  const t = typeOf(p), b = bannerText(p), file = photos[t.persona] || photos.ojisan;
+  // 題名が長いほど字を小さくして1行に収める（半角は0.6字として数える）。
+  const em = [...b.title].reduce((s, ch) => s + (/[ -~]/.test(ch) ? 0.6 : 1), 0), size = Math.max(5, Math.min(13, 88 / em)).toFixed(1);
+  return `<span class="mg-banner${where ? ' mg-banner-' + where : ''}" data-persona="${t.persona}" role="img" aria-label="${esc(`${b.title}　${b.sub}　${b.kind}・${t.name}`)}"><img src="assets/opt/04-${file}.jpg" alt="" width="800" height="533" loading="lazy" decoding="async"><span class="mg-bn-chip"><i></i>${b.kind}・${t.name}</span><span class="mg-bn-title" style="font-size:${size}cqw">${esc(b.title)}</span>${b.sub ? `<span class="mg-bn-sub">${esc(b.sub)}</span>` : ''}</span>`;
+}
+
 export function articleCard(item) {
   const p = item.public, t = typeOf(p), paid = p.access === 'paid';
   const result = ({hit: '的中', miss: '不的中', pending: '結果確認中', cancel: '未提供'})[item.result] || '';
-  return `<button class="catalog-card type-race-card ${paid ? 'catalog-paid' : 'catalog-free'}" data-persona="${t.persona}" data-go="article/${esc(item.id)}"><span class="catalog-status"><span class="badge ${paid ? (item.readable ? 'owned' : '') : 'free'}">${paid ? (item.readable ? '閲覧できます' : isPremium(p) ? '有料・上位版' : '有料・単発') : '無料情報'}</span><span>${dateLabel(p.race_date)} ${result || '公開中'}</span></span>${eyecatch(p, 'baked-race-art')}<span class="cast-strip" data-persona="${t.persona}"><span class="type-mark" data-persona="${t.persona}" aria-hidden="true">${t.mark}</span><span><small>予想タイプ</small><b>${t.name}</b></span><em>提携予想家</em></span><span class="catalog-race-copy"><strong>${esc(raceLabel(p))}</strong><span class="race-course-line">${esc(courseLabel(p))}</span><span>${esc(p.title)}</span></span>${typePhoto(p, 'card')}<span class="catalog-data catalog-data4"><span>券種 <b>${esc(p.ticket_type || '—')}</b></span><span>点数 <b>${p.points || 0}点</b></span><span>予算の目安 <b>${p.budget_jpy ? Number(p.budget_jpy).toLocaleString('ja-JP') + '円' : '—'}</b></span><span>発走 <b>${esc(p.post_time || '—')}</b></span></span><span class="catalog-action">${paid && !item.readable ? '内容を確認する' : '予想を読む'} →</span></button>`;
+  return `<button class="catalog-card type-race-card ${paid ? 'catalog-paid' : 'catalog-free'}" data-persona="${t.persona}" data-go="article/${esc(item.id)}"><span class="catalog-status"><span class="badge ${paid ? (item.readable ? 'owned' : '') : 'free'}">${paid ? (item.readable ? '閲覧できます' : isPremium(p) ? '有料・上位版' : '有料・単発') : '無料情報'}</span><span>${dateLabel(p.race_date)} ${result || '公開中'}</span></span>${eyecatch(p, 'baked-race-art')}<span class="cast-strip" data-persona="${t.persona}"><span class="type-mark" data-persona="${t.persona}" aria-hidden="true">${t.mark}</span><span><small>予想タイプ</small><b>${t.name}</b></span><em>提携予想家</em></span><span class="catalog-race-copy"><strong>${esc(raceLabel(p))}</strong><span class="race-course-line">${esc(courseLabel(p))}</span><span>${esc(p.title)}</span></span>${raceBanner(p, 'card')}<span class="catalog-data catalog-data4"><span>券種 <b>${esc(p.ticket_type || '—')}</b></span><span>点数 <b>${p.points || 0}点</b></span><span>予算の目安 <b>${p.budget_jpy ? Number(p.budget_jpy).toLocaleString('ja-JP') + '円' : '—'}</b></span><span>発走 <b>${esc(p.post_time || '—')}</b></span></span><span class="catalog-action">${paid && !item.readable ? '内容を確認する' : '予想を読む'} →</span></button>`;
 }
 
 function ticket(p, body, race, price) {
@@ -124,7 +143,7 @@ export function renderArticle(a, c) {
     <div class="oj-section-label"><span>${state}</span><b>${marketLabel(p)}・${t.name}</b></div>
     ${eyecatch(p)}
     <header class="oj-article-title"><p>${dateLabel(p.race_date)} · ${esc(raceLabel(p))} · ${esc(courseLabel(p))}${p.race_name ? ' · ' + esc(p.race_name) : ''}</p><h1>${esc(p.title) || 'タイトル未入力'}</h1><div><span>${esc(p.ticket_type || '券種')}${p.points || 0}点</span><span>${paid ? (isPremium(p) ? '上位版' : '有料分析') : '情報料0円'}</span><span>発走 ${esc(p.post_time || '—')}</span></div></header>
-    ${typePhoto(p, 'article')}
+    ${raceBanner(p, 'article')}
     <div class="cast-strip" data-persona="${t.persona}"><span class="type-mark" data-persona="${t.persona}" aria-hidden="true">${t.mark}</span><span><small>予想タイプ</small><b>${t.name}</b></span><em>予想提供：提携予想家</em></div>
     <p class="analysis-lead">${esc(p.summary).replace(/\n+/g, '<br>')}</p>
     ${a.locked || !a.body ? lockedHtml(a, c) : bodyHtml(a, race)}
