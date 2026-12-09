@@ -54,6 +54,9 @@ export function eyecatch(p, className = 'baked-banner') {
 // タイプ別のイメージ写真（公開サイト用）。文字は重ねない。飾りなので読み上げ対象にしない。
 // 本命＝レース、穴馬＝パドック、データ＝机の上。写真は生成したイメージで、実在のレースの記録ではない（フッターと「このサイトについて」に明記）。
 const photos = {ojisan: 'race', ren: 'paddock', zero: 'desk'};
+// バナーの背景（2026-12-09 ユーザー指示：見本のような雰囲気に、データ分析も馬の写真に）。
+// 本命＝夜のレース、穴馬＝土を蹴る暗い金茶のレース、データ＝夜のパドックの馬。いずれも既存の生成イメージ。
+const bannerPhotos = {ojisan: '07-race', ren: '10-race', zero: '07-paddock'};
 export function typePhoto(p, where = '') {
   const file = photos[typeOf(p).persona] || photos.ojisan;
   return `<img class="mg-photo${where ? ' mg-photo-' + where : ''}" src="assets/opt/04-${file}.jpg" alt="" width="800" height="533" loading="lazy" decoding="async">`;
@@ -74,10 +77,10 @@ export function bannerText(p) {
   return {title: copy || race, over: copy ? race : '', sub: [date, [place, n].filter(Boolean).join('・')].filter(Boolean).join('｜'), kind: p?.access === 'paid' ? '有料予想' : '無料予想'};
 }
 export function raceBanner(p, where = '') {
-  const t = typeOf(p), b = bannerText(p), file = photos[t.persona] || photos.ojisan;
+  const t = typeOf(p), b = bannerText(p), file = bannerPhotos[t.persona] || bannerPhotos.ojisan;
   // 題名が長いほど字を小さくして1行に収める（半角は0.6字として数える）。
   const em = [...b.title].reduce((s, ch) => s + (/[ -~]/.test(ch) ? 0.6 : 1), 0), size = Math.max(5, Math.min(13, 88 / em)).toFixed(1);
-  return `<span class="mg-banner${where ? ' mg-banner-' + where : ''}" data-persona="${t.persona}" role="img" aria-label="${esc(`${b.over ? b.over + '　' : ''}${b.title}　${b.sub}　${b.kind}・${t.name}`)}"><img src="assets/opt/04-${file}.jpg" alt="" width="800" height="533" loading="lazy" decoding="async"><span class="mg-bn-chip"><i></i>${b.kind}・${t.name}</span>${b.over ? `<span class="mg-bn-over">${esc(b.over)}</span>` : ''}<span class="mg-bn-title" style="font-size:${size}cqw">${esc(b.title)}</span>${b.sub ? `<span class="mg-bn-sub">${esc(b.sub)}</span>` : ''}</span>`;
+  return `<span class="mg-banner${where ? ' mg-banner-' + where : ''}" data-persona="${t.persona}" role="img" aria-label="${esc(`${b.over ? b.over + '　' : ''}${b.title}　${b.sub}　${b.kind}・${t.name}`)}"><img src="assets/opt/${file}.jpg" alt="" width="800" height="533" loading="lazy" decoding="async"><span class="mg-bn-chip"><i></i>${b.kind}・${t.name}</span>${b.over ? `<span class="mg-bn-over">${esc(b.over)}</span>` : ''}<span class="mg-bn-title" style="font-size:${size}cqw">${esc(b.title)}</span>${b.sub ? `<span class="mg-bn-sub">${esc(b.sub)}</span>` : ''}</span>`;
 }
 
 export function articleCard(item) {
