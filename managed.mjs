@@ -51,10 +51,18 @@ export function eyecatch(p, className = 'baked-banner') {
   return hologramMedia(art, `${className} race-specific-art type-race-art mg-art`, t.persona);
 }
 
+// タイプ別のイメージ写真（公開サイト用）。文字は重ねない。飾りなので読み上げ対象にしない。
+// 本命＝レース、穴馬＝パドック、データ＝机の上。写真は生成したイメージで、実在のレースの記録ではない（フッターと「このサイトについて」に明記）。
+const photos = {ojisan: 'race', ren: 'paddock', zero: 'desk'};
+export function typePhoto(p, where = '') {
+  const file = photos[typeOf(p).persona] || photos.ojisan;
+  return `<img class="mg-photo${where ? ' mg-photo-' + where : ''}" src="assets/opt/04-${file}.jpg" alt="" width="800" height="533" loading="lazy" decoding="async">`;
+}
+
 export function articleCard(item) {
   const p = item.public, t = typeOf(p), paid = p.access === 'paid';
   const result = ({hit: '的中', miss: '不的中', pending: '結果確認中', cancel: '未提供'})[item.result] || '';
-  return `<button class="catalog-card type-race-card ${paid ? 'catalog-paid' : 'catalog-free'}" data-persona="${t.persona}" data-go="article/${esc(item.id)}"><span class="catalog-status"><span class="badge ${paid ? (item.readable ? 'owned' : '') : 'free'}">${paid ? (item.readable ? '閲覧できます' : isPremium(p) ? '有料・上位版' : '有料・単発') : '無料情報'}</span><span>${dateLabel(p.race_date)} ${result || '公開中'}</span></span>${eyecatch(p, 'baked-race-art')}<span class="cast-strip" data-persona="${t.persona}"><span class="type-mark" data-persona="${t.persona}" aria-hidden="true">${t.mark}</span><span><small>予想タイプ</small><b>${t.name}</b></span><em>提携予想家</em></span><span class="catalog-race-copy"><strong>${esc(raceLabel(p))}</strong><span class="race-course-line">${esc(courseLabel(p))}</span><span>${esc(p.title)}</span></span><span class="catalog-data catalog-data4"><span>券種 <b>${esc(p.ticket_type || '—')}</b></span><span>点数 <b>${p.points || 0}点</b></span><span>予算の目安 <b>${p.budget_jpy ? Number(p.budget_jpy).toLocaleString('ja-JP') + '円' : '—'}</b></span><span>発走 <b>${esc(p.post_time || '—')}</b></span></span><span class="catalog-action">${paid && !item.readable ? '内容を確認する' : '予想を読む'} →</span></button>`;
+  return `<button class="catalog-card type-race-card ${paid ? 'catalog-paid' : 'catalog-free'}" data-persona="${t.persona}" data-go="article/${esc(item.id)}"><span class="catalog-status"><span class="badge ${paid ? (item.readable ? 'owned' : '') : 'free'}">${paid ? (item.readable ? '閲覧できます' : isPremium(p) ? '有料・上位版' : '有料・単発') : '無料情報'}</span><span>${dateLabel(p.race_date)} ${result || '公開中'}</span></span>${eyecatch(p, 'baked-race-art')}<span class="cast-strip" data-persona="${t.persona}"><span class="type-mark" data-persona="${t.persona}" aria-hidden="true">${t.mark}</span><span><small>予想タイプ</small><b>${t.name}</b></span><em>提携予想家</em></span><span class="catalog-race-copy"><strong>${esc(raceLabel(p))}</strong><span class="race-course-line">${esc(courseLabel(p))}</span><span>${esc(p.title)}</span></span>${typePhoto(p, 'card')}<span class="catalog-data catalog-data4"><span>券種 <b>${esc(p.ticket_type || '—')}</b></span><span>点数 <b>${p.points || 0}点</b></span><span>予算の目安 <b>${p.budget_jpy ? Number(p.budget_jpy).toLocaleString('ja-JP') + '円' : '—'}</b></span><span>発走 <b>${esc(p.post_time || '—')}</b></span></span><span class="catalog-action">${paid && !item.readable ? '内容を確認する' : '予想を読む'} →</span></button>`;
 }
 
 function ticket(p, body, race, price) {
@@ -116,6 +124,7 @@ export function renderArticle(a, c) {
     <div class="oj-section-label"><span>${state}</span><b>${marketLabel(p)}・${t.name}</b></div>
     ${eyecatch(p)}
     <header class="oj-article-title"><p>${dateLabel(p.race_date)} · ${esc(raceLabel(p))} · ${esc(courseLabel(p))}${p.race_name ? ' · ' + esc(p.race_name) : ''}</p><h1>${esc(p.title) || 'タイトル未入力'}</h1><div><span>${esc(p.ticket_type || '券種')}${p.points || 0}点</span><span>${paid ? (isPremium(p) ? '上位版' : '有料分析') : '情報料0円'}</span><span>発走 ${esc(p.post_time || '—')}</span></div></header>
+    ${typePhoto(p, 'article')}
     <div class="cast-strip" data-persona="${t.persona}"><span class="type-mark" data-persona="${t.persona}" aria-hidden="true">${t.mark}</span><span><small>予想タイプ</small><b>${t.name}</b></span><em>予想提供：提携予想家</em></div>
     <p class="analysis-lead">${esc(p.summary).replace(/\n+/g, '<br>')}</p>
     ${a.locked || !a.body ? lockedHtml(a, c) : bodyHtml(a, race)}
