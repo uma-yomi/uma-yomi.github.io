@@ -57,6 +57,8 @@ const photos = {ojisan: 'race', ren: 'paddock', zero: 'desk'};
 // バナーの背景（2026-12-09 ユーザー指示：見本のような雰囲気に、データ分析も馬の写真に）。
 // 本命＝夜のレース、穴馬＝土を蹴る暗い金茶のレース、データ＝夜のパドックの馬。いずれも既存の生成イメージ。
 const bannerPhotos = {ojisan: '07-race', ren: '10-race', zero: '07-paddock'};
+// 無料記事は、明るい昼の写真＋緑と白（2026-12-09 ユーザーが見本3案からAを選択）。有料は暗い写真＋金色のまま。
+const freePhotos = {ojisan: '04-race', ren: '04-paddock', zero: '12-paddock'};
 export function typePhoto(p, where = '') {
   const file = photos[typeOf(p).persona] || photos.ojisan;
   return `<img class="mg-photo${where ? ' mg-photo-' + where : ''}" src="assets/opt/04-${file}.jpg" alt="" width="800" height="533" loading="lazy" decoding="async">`;
@@ -77,10 +79,10 @@ export function bannerText(p) {
   return {title: copy || race, over: copy ? race : '', sub: [date, [place, n].filter(Boolean).join('・')].filter(Boolean).join('｜'), kind: p?.access === 'paid' ? '有料予想' : '無料予想'};
 }
 export function raceBanner(p, where = '') {
-  const t = typeOf(p), b = bannerText(p), file = bannerPhotos[t.persona] || bannerPhotos.ojisan;
+  const t = typeOf(p), b = bannerText(p), free = p?.access !== 'paid', set = free ? freePhotos : bannerPhotos, file = set[t.persona] || set.ojisan;
   // 題名が長いほど字を小さくして1行に収める（半角は0.6字として数える）。
-  const em = [...b.title].reduce((s, ch) => s + (/[ -~]/.test(ch) ? 0.6 : 1), 0), size = Math.max(5, Math.min(13, 88 / em)).toFixed(1);
-  return `<span class="mg-banner${where ? ' mg-banner-' + where : ''}" data-persona="${t.persona}" role="img" aria-label="${esc(`${b.over ? b.over + '　' : ''}${b.title}　${b.sub}　${b.kind}・${t.name}`)}"><img src="assets/opt/${file}.jpg" alt="" width="800" height="533" loading="lazy" decoding="async"><span class="mg-bn-chip"><i></i>${b.kind}・${t.name}</span>${b.over ? `<span class="mg-bn-over">${esc(b.over)}</span>` : ''}<span class="mg-bn-title" style="font-size:${size}cqw">${esc(b.title)}</span>${b.sub ? `<span class="mg-bn-sub">${esc(b.sub)}</span>` : ''}</span>`;
+  const em = [...b.title].reduce((s, ch) => s + (/[ -~]/.test(ch) ? 0.6 : 1), 0), size = Math.max(5, Math.min(free ? 11 : 13, (free ? 80 : 88) / em)).toFixed(1);
+  return `<span class="mg-banner${free ? ' mg-bn-free' : ''}${where ? ' mg-banner-' + where : ''}" data-persona="${t.persona}" role="img" aria-label="${esc(`${b.over ? b.over + '　' : ''}${b.title}　${b.sub}　${b.kind}・${t.name}`)}"><img src="assets/opt/${file}.jpg" alt="" width="800" height="533" loading="lazy" decoding="async">${free ? '<span class="mg-bn-badge">無料</span>' : ''}<span class="mg-bn-chip"><i></i>${free ? '' : b.kind + '・'}${t.name}</span>${b.over ? `<span class="mg-bn-over">${esc(b.over)}</span>` : ''}<span class="mg-bn-title" style="font-size:${size}cqw">${esc(b.title)}</span>${b.sub ? `<span class="mg-bn-sub">${esc(b.sub)}</span>` : ''}</span>`;
 }
 
 export function articleCard(item) {

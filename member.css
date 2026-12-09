@@ -316,3 +316,12 @@ body[data-theme="04"] .oj-article .mg-banner-article{margin:14px 0 4px}
 body[data-theme="04"] .catalog-card>.mg-banner-card{grid-column:1/-1;margin:12px 0 0}
 body[data-theme="04"] .mg-bn-over{display:block;margin-bottom:.6cqw;font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;font-size:4.6cqw;font-weight:800;letter-spacing:.08em;color:#fff;text-shadow:0 1px 4px #000,0 0 2px #000}
 body[data-theme="04"] .mg-banner[data-persona="ren"]>img{filter:brightness(1.12) contrast(1.2) saturate(1.25) sepia(.25)}
+/* 無料記事のバナー：明るい写真＋緑と白（見本A）。有料は上の暗い写真＋金色のまま。 */
+body[data-theme="04"] .mg-banner.mg-bn-free{align-items:flex-start;padding:0;background:#dfe9e2;text-align:left}
+body[data-theme="04"] .mg-banner.mg-bn-free>img,body[data-theme="04"] .mg-banner.mg-bn-free[data-persona="ren"]>img{filter:brightness(1.08) saturate(1.2);object-position:center 22%}
+body[data-theme="04"] .mg-banner.mg-bn-free::before{background:linear-gradient(180deg,rgba(255,255,255,0) 40%,rgba(0,120,60,.55) 100%)}
+body[data-theme="04"] .mg-bn-free .mg-bn-badge{position:absolute!important;top:3.5cqw;left:3.5cqw;width:17cqw;height:17cqw;border-radius:50%;background:#19b25a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:6cqw;font-weight:900;border:1cqw solid #fff;box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.3);transform:rotate(-8deg);box-sizing:border-box}
+body[data-theme="04"] .mg-bn-free .mg-bn-chip{top:4cqw;border:0;border-radius:99px;background:#fff;color:#0f8a45}
+body[data-theme="04"] .mg-bn-free .mg-bn-over{margin:0 0 1cqw 4cqw;font-family:inherit;font-weight:900;letter-spacing:.02em;text-shadow:0 1px 4px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.8)}
+body[data-theme="04"] .mg-bn-free .mg-bn-title{max-width:94%;box-sizing:border-box;margin:0 0 2.6cqw;padding:1cqw 5cqw 1cqw 4cqw;font-family:inherit;font-weight:900;letter-spacing:0;line-height:1.25;color:#0f8a45;background:#fff;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#0f8a45;filter:none;border-radius:0 2cqw 2cqw 0;box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.25)}
+body[data-theme="04"] .mg-bn-free .mg-bn-sub{width:100%;max-width:none;box-sizing:border-box;margin:0;padding:2cqw 4cqw;font-family:inherit;font-size:4.2cqw;font-weight:800;letter-spacing:.02em;text-align:left;text-shadow:none;color:#fff;background:#19b25a;border:0;border-image:none}
