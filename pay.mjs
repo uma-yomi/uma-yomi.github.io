@@ -4,6 +4,7 @@
 // ・閲覧権限は、支払いの確認が取れたあとにサーバー側で付与する。決済ページから戻ってきただけでは読めるようにしない。
 import * as backend from './backend.mjs';
 import {esc, raceLabel, dateLabel, timeLabel, isPremium} from './managed.mjs';
+import {legalLinks} from './legal.mjs';
 
 const loading = '<div class="status-card" role="status"><b>読み込んでいます…</b></div>';
 const yen = n => Number(n || 0).toLocaleString('ja-JP');
@@ -40,6 +41,7 @@ export function renderPay(a, c, o = {}) {
       <li>的中や利益を保証するものではありません。20歳以上の方向けです。</li></ul>
     ${ready ? `<a class="pay-go" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer" data-pay-open>決済ページへ進む${c.icon('arrow')}</a><p class="pay-note pay-center">決済代行会社のページが、新しいタブで開きます。</p>`
       : `<div class="pay-wait" role="note"><b>決済ページは準備中です</b><p>まだお支払いいただけません。課金は発生しません。</p></div><button class="pay-go" type="button" disabled>決済ページへ進む（準備中）</button>`}
+    <p class="pay-note pay-center">お支払いの前に、販売条件と規約をご確認ください。</p>${legalLinks()}
     ${c.btn('記事の案内に戻る', `article/${a.id}`, 'secondary')}`;
 }
 
