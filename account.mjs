@@ -1,6 +1,7 @@
 // サイト内の会員登録・ログイン・パスワード再設定・マイページの会員欄。
 // LINE連携は使わない。無料記事は登録しなくても読める。
 import * as backend from './backend.mjs';
+import {company} from './legal.mjs';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const safeNext = value => typeof value === 'string' && /^[A-Za-z0-9][A-Za-z0-9\-/]{0,120}$/.test(value) && !value.startsWith('account') && !value.startsWith('login') ? value : '';
@@ -213,5 +214,16 @@ export async function mountAccountPanel(root, c) {
     <h3 class="ac-subhead">閲覧できる有料記事</h3>
     ${list.length ? list.map(e => `<button class="member-menu" ${e.available ? `data-go="article/${esc(e.article_id)}"` : 'disabled'}><span><b>${esc(e.public?.title || '記事')}</b><small>${esc(e.public?.venue || '')} ${esc(e.public?.race_number || '')}R ／ ${e.source === 'staff_grant' ? '運営が付与（テスト用）' : '購入済み'}${e.available ? '' : ' ／ 現在は非公開'}</small></span>${c.icon('arrow')}</button>`).join('')
       : '<p class="small">まだありません。決済の接続後、購入した記事がここに表示されます。</p>'}
-    <div class="ac-actions">${c.btn('パスワードを変更', 'account/password', 'secondary')}<button class="secondary" type="button" data-ac-signout>ログアウト</button></div>`;
+    <div class="ac-actions">${c.btn('パスワードを変更', 'account/password', 'secondary')}<button class="secondary" type="button" data-ac-signout>ログアウト</button></div>${leaveHtml(account.email)}`;
+}
+
+// 退会の案内。退会はお問い合わせ窓口で受け付ける（利用規約「退会」）。ボタン1つで会員情報を消す作りにはしていない。
+export function leaveHtml(email) {
+  const body = `退会を希望します。\n登録メールアドレス：${email || ''}`;
+  const href = `mailto:${company.email}?subject=${encodeURIComponent('【ウマヨミ】退会の申し込み')}&body=${encodeURIComponent(body)}`;
+  return `<details class="ac-leave"><summary>退会について</summary>
+    <p>退会をご希望の場合は、登録したメールアドレスから、下の窓口へご連絡ください。確認のうえ、会員情報を削除します。</p>
+    <p>退会すると、購入済みの記事も読めなくなります。購入後のお客様のご都合による返金は、原則としてお受けしていません。</p>
+    <p class="ac-leave-mail">窓口：${esc(company.email)}</p>
+    <a class="secondary ac-leave-link" href="${esc(href)}">メールで退会を申し込む</a></details>`;
 }

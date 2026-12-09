@@ -325,3 +325,8 @@ body[data-theme="04"] .mg-bn-free .mg-bn-chip{top:4cqw;border:0;border-radius:99
 body[data-theme="04"] .mg-bn-free .mg-bn-over{margin:0 0 1cqw 4cqw;font-family:inherit;font-weight:900;letter-spacing:.02em;text-shadow:0 1px 4px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.8)}
 body[data-theme="04"] .mg-bn-free .mg-bn-title{max-width:94%;box-sizing:border-box;margin:0 0 2.6cqw;padding:1cqw 5cqw 1cqw 4cqw;font-family:inherit;font-weight:900;letter-spacing:0;line-height:1.25;color:#0f8a45;background:#fff;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#0f8a45;filter:none;border-radius:0 2cqw 2cqw 0;box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.25)}
 body[data-theme="04"] .mg-bn-free .mg-bn-sub{width:100%;max-width:none;box-sizing:border-box;margin:0;padding:2cqw 4cqw;font-family:inherit;font-size:4.2cqw;font-weight:800;letter-spacing:.02em;text-align:left;text-shadow:none;color:#fff;background:#19b25a;border:0;border-image:none}
+/* 退会の案内（マイページ） */
+.ac-leave{margin-top:22px;padding-top:14px;border-top:1px solid rgba(0,0,0,.12);font-size:13px;line-height:1.7}
+.ac-leave summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:inherit}
+.ac-leave p{margin:6px 0}
+.ac-leave-link{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:10px;border-radius:12px;text-decoration:none;font-weight:700}
