@@ -88,9 +88,9 @@ export function bannerText(p) {
 export function raceBanner(p, where = '') {
   const t = typeOf(p), b = bannerText(p), free = p?.access !== 'paid', file = bannerPhoto(p);
   // 題名が長いほど字を小さくして1行に収める（半角は0.6字として数える）。
-  // 無料は「左に文字、右に写真」（2026-12-10 ユーザー指示：馬の顔と文字を重ねない）。文字の幅が半分になるので、長い題名は2行にする。
-  const em = [...b.title].reduce((s, ch) => s + (/[ -~]/.test(ch) ? 0.6 : 1), 0), two = free && em > 8;
-  const size = (free ? Math.max(4.6, Math.min(two ? 7 : 9.5, 49 / (two ? Math.ceil(em / 2) : em))) : Math.max(5, Math.min(13, 88 / em))).toFixed(1);
+  // 無料も有料も「左に文字、右に写真」（2026-12-10 ユーザー指示：馬の顔と文字を重ねない）。文字の幅が半分になるので、長い題名は2行にする。
+  const em = [...b.title].reduce((s, ch) => s + (/[ -~]/.test(ch) ? 0.6 : 1), 0), two = em > 8;
+  const size = Math.max(4.6, Math.min(two ? 7 : 9.5, 48 / (two ? Math.ceil(em / 2) : em))).toFixed(1);
   return `<span class="mg-banner${free ? ' mg-bn-free' : ''}${two ? ' mg-bn-two' : ''}${where ? ' mg-banner-' + where : ''}" data-persona="${t.persona}" data-photo="${file}" role="img" aria-label="${esc(`${b.over ? b.over + '　' : ''}${b.title}　${b.sub}　${b.kind}・${t.name}`)}"><img src="assets/opt/${file}.jpg" alt="" width="800" height="533" loading="lazy" decoding="async">${free ? '<span class="mg-bn-badge">無料</span>' : ''}<span class="mg-bn-chip"><i></i>${free ? '' : b.kind + '・'}${t.name}</span>${b.over ? `<span class="mg-bn-over">${esc(b.over)}</span>` : ''}<span class="mg-bn-title" style="font-size:${size}cqw">${esc(b.title)}</span>${b.sub ? `<span class="mg-bn-sub">${esc(b.sub)}</span>` : ''}</span>`;
 }
 

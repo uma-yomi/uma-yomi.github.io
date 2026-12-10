@@ -340,3 +340,18 @@ body[data-theme="04"] .mg-bn-free .mg-bn-sub{width:100%;max-width:none;height:10
 .ac-leave summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:inherit}
 .ac-leave p{margin:6px 0}
 .ac-leave-link{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:10px;border-radius:12px;text-decoration:none;font-weight:700}
+/* 有料も左に文字、右に写真（2026-12-10 ユーザー指示）。暗い地に金色の文字は §33 のまま。 */
+body[data-theme="04"] .mg-banner:not(.mg-bn-free){align-items:flex-start;padding:0;text-align:left;background:linear-gradient(120deg,#0a0d22 0,#0b0a08 55%,#1c1407 100%)}
+body[data-theme="04"] .mg-banner:not(.mg-bn-free)>img{inset:0 0 auto auto;width:46%;height:calc(100% - 10.5cqw);object-position:var(--fp,50% 30%);clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+body[data-theme="04"] .mg-banner:not(.mg-bn-free)::before{background:none}
+body[data-theme="04"] .mg-banner:not(.mg-bn-free) .mg-bn-chip{top:4cqw;left:3.5cqw;right:auto;gap:1.2cqw;padding:1.1cqw 2.2cqw;font-size:3cqw;letter-spacing:0}
+body[data-theme="04"] .mg-banner:not(.mg-bn-free) .mg-bn-over{max-width:50cqw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0 0 .6cqw 4cqw;font-size:3.6cqw}
+body[data-theme="04"] .mg-banner:not(.mg-bn-free) .mg-bn-title{max-width:53cqw;box-sizing:border-box;margin:0 0 6cqw;padding:0 0 0 4cqw;letter-spacing:0}
+body[data-theme="04"] .mg-banner:not(.mg-bn-free).mg-bn-two .mg-bn-title{white-space:normal;line-break:anywhere;margin-bottom:4.5cqw}
+body[data-theme="04"] .mg-banner:not(.mg-bn-free) .mg-bn-sub{width:100%;max-width:none;height:10.5cqw;box-sizing:border-box;margin:0;padding:0 4cqw;line-height:10.3cqw;font-size:4.2cqw;letter-spacing:.02em;text-align:left;border-bottom:0;background:linear-gradient(90deg,#221a0a,#0b0a08)}
+body[data-theme="04"] .mg-banner:not(.mg-bn-free)[data-photo="07-race"]{--fp:50% 30%}
+body[data-theme="04"] .mg-banner:not(.mg-bn-free)[data-photo="11-race"]{--fp:80% 30%}
+body[data-theme="04"] .mg-banner:not(.mg-bn-free)[data-photo="10-race"]{--fp:80% 30%}
+body[data-theme="04"] .mg-banner:not(.mg-bn-free)[data-photo="10-paddock"]{--fp:65% 30%}
+body[data-theme="04"] .mg-banner:not(.mg-bn-free)[data-photo="07-paddock"]{--fp:50% 30%}
+body[data-theme="04"] .mg-banner:not(.mg-bn-free)[data-photo="11-paddock"]{--fp:55% 30%}
