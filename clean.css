@@ -1,0 +1,225 @@
+/* すっきりした見た目（2026-12-08）。ユーザー指摘「デザインダサすぎない？」→「全部（一から作り直し）」→ 見本 mockups/home-v3.html を承認。
+   デザイン04（line.css）の上に重ねる。白・黒・緑の3色だけ。タイプの色は小さな丸印だけに使う。絵は使わない。 */
+.hero-clean{display:none}
+body[data-theme="04"]{--c-ink:#111315;--c-sub:#6a7078;--c-line:#e7e9ec;--c-bg:#f6f6f4;--c-go:#00b24f;--pop-bg:#f6f6f4;--pop-green:#00b24f;--accent:#00b24f;--oj-accent:#00b24f}
+body[data-theme="04"] .app-shell,body[data-theme="04"] main{background:var(--c-bg);color:var(--c-ink);font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+
+/* 上の帯と切り替え */
+body[data-theme="04"] .site-header{background:var(--c-bg)!important;border-bottom:0!important}
+body[data-theme="04"] .site-header .brand small{color:var(--c-sub)}
+body[data-theme="04"] #member-icon{background:#fff;color:var(--c-ink);border:1px solid var(--c-ink)}
+body[data-theme="04"] .market-tabs{background:var(--c-bg);border-bottom:0;padding:4px 20px 12px;gap:8px}
+body[data-theme="04"] .market-tabs button{min-height:40px;border-radius:999px;background:#fff;border:1px solid var(--c-line);color:var(--c-sub)}
+body[data-theme="04"] .market-tabs button small{display:none}
+body[data-theme="04"] .market-tabs button[aria-pressed=true]{background:var(--c-ink);color:#fff;border:1px solid var(--c-ink)}
+
+/* ホームの一番上：絵をやめて、黒地に大きな文字 */
+body[data-theme="04"] .sales-hero{margin:4px 20px 0;background:var(--c-ink);border-radius:20px;box-shadow:none;padding:24px 22px}
+body[data-theme="04"] .sales-hero .news-ribbon,body[data-theme="04"] .sales-hero .campaign-image,body[data-theme="04"] .sales-hero .hero-promise{display:none}
+body[data-theme="04"] .hero-clean{display:block;color:#fff}
+body[data-theme="04"] .hero-clean span{display:block;font-size:12px;font-weight:600;color:#9aa1a9;letter-spacing:.08em}
+body[data-theme="04"] .hero-clean b{display:block;font-size:30px;line-height:1.25;font-weight:800;margin:8px 0 10px}
+body[data-theme="04"] .hero-clean p{margin:0;font-size:13.5px;line-height:1.6;color:#c9ced4}
+
+/* 見出し：小さく、灰色で */
+body[data-theme="04"] .sales-content{padding-left:20px;padding-right:20px}
+body[data-theme="04"] .sales-heading{font-size:13px;font-weight:700;color:var(--c-sub);letter-spacing:.1em;margin-top:32px}
+body[data-theme="04"] .sales-heading span{color:var(--c-sub)}
+body[data-theme="04"] .sales-heading::after,body[data-theme="04"] .section-intro{display:none}
+body[data-theme="04"] .mh-day{font-size:12px;font-weight:600;color:var(--c-sub);border:0;padding:0;margin:16px 0 8px;background:none}
+
+/* 記事カード：絵と帯をやめて、レース名を大きく1回 */
+body[data-theme="04"] .catalog-card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:8px;background:#fff;border:1px solid var(--c-line);border-radius:16px;box-shadow:none;padding:18px 18px 16px;text-align:left;color:var(--c-ink);overflow:visible}
+body[data-theme="04"] .catalog-card>.mg-art,body[data-theme="04"] .catalog-card>.race-specific-art{display:none}
+body[data-theme="04"] .catalog-card>.cast-strip{grid-column:1;grid-row:1;display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;margin:0;min-height:0}
+body[data-theme="04"] .catalog-card>.cast-strip small,body[data-theme="04"] .catalog-card>.cast-strip em{display:none}
+body[data-theme="04"] .catalog-card>.cast-strip b{font-size:12px;font-weight:700;color:var(--c-ink)}
+body[data-theme="04"] .catalog-card>.cast-strip .type-mark{flex:none;width:8px!important;height:8px!important;min-width:0!important;min-height:0;padding:0!important;border:0;border-radius:50%;font-size:0;box-shadow:none;background:#d8352a}
+body[data-theme="04"] .catalog-card>.cast-strip .type-mark[data-persona="ren"]{background:#b98a1e}
+body[data-theme="04"] .catalog-card>.cast-strip .type-mark[data-persona="zero"]{background:#2563c9}
+body[data-theme="04"] .catalog-card>.catalog-status{display:contents}
+body[data-theme="04"] .catalog-card>.catalog-status>span:last-child{grid-column:2;grid-row:1;font-size:12px;font-weight:600;color:var(--c-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-theme="04"] .catalog-card>.catalog-status .badge{grid-column:3;grid-row:1;white-space:nowrap}
+body[data-theme="04"] .catalog-card>.cast-strip b{white-space:nowrap}
+body[data-theme="04"] .catalog-card>.catalog-status .badge{font-size:11px;font-weight:700;border-radius:6px;padding:3px 8px;background:#f1f2f4;color:var(--c-ink);border:0;box-shadow:none}
+body[data-theme="04"] .catalog-card>.catalog-status .badge.free,body[data-theme="04"] .catalog-card>.catalog-status .badge.owned{background:#e3f7eb;color:#007a37}
+body[data-theme="04"] .catalog-card>.catalog-race-copy{grid-column:1/-1;display:block;padding:10px 0 0;margin:0;background:none;border:0}
+body[data-theme="04"] .catalog-card>.catalog-race-copy strong{display:inline;font-size:28px;font-weight:800;line-height:1.1;color:var(--c-ink);margin-right:10px}
+body[data-theme="04"] .catalog-card>.catalog-race-copy .race-course-line{display:inline;font-size:13px;font-weight:600;color:var(--c-sub)}
+body[data-theme="04"] .catalog-card>.catalog-race-copy>span:last-child{display:block;font-size:14px;font-weight:500;color:var(--c-ink);margin-top:6px}
+body[data-theme="04"] .catalog-card>.catalog-data4{grid-column:1/-1;display:flex;gap:0;margin:14px 0 0;padding:14px 0 0;border:0;border-top:1px solid var(--c-line);background:none}
+body[data-theme="04"] .catalog-card>.catalog-data4>span{flex:1;display:block;background:none;border:0;border-radius:0;padding:0;text-align:left;font-size:11px;font-weight:500;color:var(--c-sub)}
+body[data-theme="04"] .catalog-card>.catalog-data4>span b{display:block;font-size:15px;font-weight:700;color:var(--c-ink);margin-top:1px}
+body[data-theme="04"] .catalog-card>.catalog-action{grid-column:1/-1;display:flex;align-items:center;justify-content:center;height:46px;margin:16px 0 0;border-radius:12px;font-size:14.5px;font-weight:700;background:var(--c-go);color:#fff;border:0;box-shadow:none}
+body[data-theme="04"] .catalog-card.catalog-paid>.catalog-action{background:#fff;color:var(--c-ink);border:1.5px solid var(--c-ink)}
+body[data-theme="04"] .race-list{gap:12px}
+
+/* そのほかの箱とボタン */
+body[data-theme="04"] .empty,body[data-theme="04"] .mh-provider,body[data-theme="04"] .cast-home,body[data-theme="04"] .pl-card,body[data-theme="04"] .sales-faq details,body[data-theme="04"] .result-examples>div,body[data-theme="04"] .ac-panel,body[data-theme="04"] .member-menu,body[data-theme="04"] .registration-box{border:1px solid var(--c-line);border-radius:16px;box-shadow:none}
+body[data-theme="04"] main button.primary,body[data-theme="04"] .registration-box .cta-green{background:var(--c-go);border-radius:12px}
+body[data-theme="04"] main button.secondary,body[data-theme="04"] .cast-home .cast-all{border:1.5px solid var(--c-ink);border-radius:12px;color:var(--c-ink)}
+body[data-theme="04"] .result-examples .example-hit{background:var(--c-ink);color:#fff;border-radius:999px}
+
+/* 下の固定メニュー：今いる場所は黒 */
+body[data-theme="04"] #bottom-nav{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--c-line)}
+body[data-theme="04"] #bottom-nav button[aria-current=page]{color:var(--c-ink)}
+
+/* 記事本文：赤い帯と絵をやめて、白地に黒い文字で読ませる */
+body[data-theme="04"] .oj-page{--oj-ink:#111315!important;--oj-paper:#f6f6f4!important;--oj-pale:#f1f2f4!important;--oj-edge:#e7e9ec!important;--oj-accent:#111315!important;--oj-dark:#111315!important;--fv-band:transparent!important;--fv-band-ink:#111315!important;--fv-panel:#fff!important;--fv-muted:#6a7078!important;--fv-rule:#e7e9ec!important;--fv-number:#f1f2f4!important;--fv-number-ink:#111315!important;--muted:#6a7078!important;--line:#e7e9ec!important;--surface2:#f1f2f4!important}
+body[data-theme="04"] .oj-page{background:var(--c-bg);color:var(--c-ink);font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+body[data-theme="04"] .mg-page .back-link{background:none;border:0;color:var(--c-sub);padding-left:20px}
+body[data-theme="04"] .oj-article .oj-body{padding-left:20px;padding-right:20px}
+body[data-theme="04"] .oj-article .oj-body>.mg-art{display:none}
+body[data-theme="04"] .oj-article .oj-section-label{margin:0;padding:4px 0 0;background:none;border:0;color:var(--c-sub);font-size:12px;font-weight:600}
+body[data-theme="04"] .oj-article .oj-section-label>span{background:#e3f7eb;color:#007a37;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700}
+body[data-theme="04"] .oj-article .oj-article-title{background:none;border:0;padding:14px 0 4px;margin:0}
+body[data-theme="04"] .oj-article .oj-article-title>p{color:var(--c-sub);font-size:13px;font-weight:600;text-shadow:none}
+body[data-theme="04"] .oj-article .oj-article-title>h1{color:var(--c-ink);font-size:26px;line-height:1.35;font-weight:800;text-shadow:none;margin:6px 0 12px}
+body[data-theme="04"] .oj-article .oj-article-title>div>span{background:#fff;border:1px solid var(--c-line);border-radius:999px;color:var(--c-ink);font-size:12px;font-weight:600;padding:4px 12px;box-shadow:none}
+body[data-theme="04"] .oj-article .cast-strip{background:none;border:0;border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line);margin:14px 0 0;padding:12px 0;min-height:0}
+body[data-theme="04"] .oj-article .cast-strip small{display:none}
+body[data-theme="04"] .oj-article .cast-strip b{font-size:13px;font-weight:700;color:var(--c-ink)}
+body[data-theme="04"] .oj-article .cast-strip em{color:var(--c-sub);font-size:11px}
+body[data-theme="04"] .oj-article .cast-strip .type-mark{flex:none;width:8px!important;height:8px!important;min-width:0!important;min-height:0;padding:0!important;border:0;border-radius:50%;font-size:0;box-shadow:none;background:#d8352a}
+body[data-theme="04"] .oj-article .cast-strip .type-mark[data-persona="ren"]{background:#b98a1e}
+body[data-theme="04"] .oj-article .cast-strip .type-mark[data-persona="zero"]{background:#2563c9}
+body[data-theme="04"] .oj-article .analysis-lead{color:var(--c-sub);font-size:14px}
+body[data-theme="04"] .oj-article .oj-summary{background:#fff;border:1px solid var(--c-line);border-radius:16px;box-shadow:none;overflow:hidden}
+body[data-theme="04"] .oj-article .oj-summary>div{background:none;border:0;color:var(--c-ink);padding:16px 18px 0}
+body[data-theme="04"] .oj-article .oj-summary>div>span{background:#f1f2f4;color:var(--c-sub);border-radius:6px}
+body[data-theme="04"] .oj-article .oj-summary>div>b{font-size:13px;color:var(--c-sub);letter-spacing:.06em}
+body[data-theme="04"] .oj-article .oj-summary>p{font-size:17px;font-weight:700;line-height:1.8;padding:10px 18px 6px}
+body[data-theme="04"] .oj-article .oj-summary>small{padding-left:18px;padding-right:18px}
+body[data-theme="04"] .oj-page .oj-heading{background:none;border:0;color:var(--c-ink);font:800 20px/1.4 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;margin:36px 0 14px;padding:0;box-shadow:none}
+body[data-theme="04"] .oj-page .oj-heading>span{background:none;color:var(--c-sub);font-size:12px;font-weight:700;letter-spacing:.1em;border:0;padding:0;min-width:0}
+body[data-theme="04"] .oj-article .ticket,body[data-theme="04"] .oj-article .result-receipt,body[data-theme="04"] .oj-article .horse-id{background:#fff;border:1px solid var(--c-line);border-radius:16px;box-shadow:none}
+body[data-theme="04"] .oj-article .horse-tap-guide{background:#f1f2f4;border:0;border-radius:12px;color:var(--c-sub)}
+body[data-theme="04"] .oj-article .result-receipt{padding:0 18px 14px}
+
+/* ロゴのマーク：黒い角丸に「ウ」 */
+body[data-theme="04"] .brand i{flex:none;width:30px;height:30px;border-radius:9px;background:var(--c-ink);display:grid;place-items:center;transform:none;border:0;box-shadow:none}
+body[data-theme="04"] .brand i::before{all:unset;content:"ウ";color:#fff;font:800 16px/1 "Hiragino Sans","Noto Sans JP",sans-serif}
+body[data-theme="04"] .brand i::after{display:none}
+
+/* ホームの箱：予想の提供、3つの予想タイプ、会員登録 */
+body[data-theme="04"] .mh-provider{background:#fff;padding:18px}
+body[data-theme="04"] .mh-provider>span{background:none;color:var(--c-sub);padding:0;font-size:12px;font-weight:700;letter-spacing:.1em}
+body[data-theme="04"] .mh-provider>b{display:block;font:800 17px/1.5 "Hiragino Sans","Noto Sans JP",sans-serif;color:var(--c-ink);margin:6px 0 4px}
+body[data-theme="04"] .mh-provider>p{color:var(--c-sub);font-size:13px}
+body[data-theme="04"] .cast-home{background:#fff;padding:18px}
+body[data-theme="04"] .cast-home>header>span{color:var(--c-sub);font-size:12px;font-weight:700;letter-spacing:.1em}
+body[data-theme="04"] .cast-home>header>h2{font:800 17px/1.5 "Hiragino Sans","Noto Sans JP",sans-serif;color:var(--c-ink);margin:4px 0 12px}
+body[data-theme="04"] .cast-home>p{color:var(--c-sub)}
+body[data-theme="04"] .cast-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:none;border:0;padding:0}
+body[data-theme="04"] .cast-tabs button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:0;padding:12px;background:#fff;border:1px solid var(--c-line);border-radius:12px;box-shadow:none;color:var(--c-ink);text-align:left}
+body[data-theme="04"] .cast-tabs button[aria-current=page]{border:1.5px solid var(--c-ink)}
+body[data-theme="04"] .cast-tabs button b{font-size:12.5px;font-weight:700;line-height:1.45;color:var(--c-ink)}
+body[data-theme="04"] .cast-tabs .type-mark{flex:none;width:10px!important;height:10px!important;min-width:0!important;min-height:0;padding:0!important;border:0;border-radius:50%;font-size:0;box-shadow:none;background:#d8352a}
+body[data-theme="04"] .cast-tabs .type-mark[data-persona="ren"]{background:#b98a1e}
+body[data-theme="04"] .cast-tabs .type-mark[data-persona="zero"]{background:#2563c9}
+body[data-theme="04"] .registration-box{background:#fff}
+body[data-theme="04"] .registration-box .registration-lead{color:var(--c-sub);font-size:12.5px;font-weight:600;text-shadow:none}
+body[data-theme="04"] .registration-box .cta-green{box-shadow:none;border:0;text-shadow:none}
+body[data-theme="04"] .registration-box .cta-green .cta-chat{display:none}
+
+/* タイプ紹介のページ：絵をやめて、文字で説明する */
+body[data-theme="04"] .cast-hub,body[data-theme="04"] .cast-profile{padding-left:20px;padding-right:20px}
+body[data-theme="04"] .cast-profile .oj-body{padding-left:0;padding-right:0}
+body[data-theme="04"] .cast-art-link,body[data-theme="04"] .cast-profile .oj-hero{display:none}
+body[data-theme="04"] .cast-heading{background:none;border:0;padding:8px 0 16px;text-align:left}
+body[data-theme="04"] .cast-heading>span{color:var(--c-sub);font-size:12px;font-weight:700;letter-spacing:.1em;background:none;padding:0}
+body[data-theme="04"] .cast-heading>h1{font:800 26px/1.35 "Hiragino Sans","Noto Sans JP",sans-serif;color:var(--c-ink);margin:6px 0}
+body[data-theme="04"] .cast-heading>p{color:var(--c-sub)}
+body[data-theme="04"] .cast-hub-list{gap:12px;margin-top:16px}
+body[data-theme="04"] .cast-card{background:#fff;border:1px solid var(--c-line);border-radius:16px;box-shadow:none;overflow:hidden}
+body[data-theme="04"] .cast-card .cast-card-copy{padding:18px}
+body[data-theme="04"] .cast-role{display:inline-block;background:none;border:0;padding:0;color:var(--c-ink);font-size:16px;font-weight:800}
+body[data-theme="04"] .cast-card[data-persona] .cast-role::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:#d8352a}
+body[data-theme="04"] .cast-card[data-persona="ren"] .cast-role::before{background:#b98a1e}
+body[data-theme="04"] .cast-card[data-persona="zero"] .cast-role::before{background:#2563c9}
+body[data-theme="04"] .type-points li{background:#f1f2f4;border:0;border-radius:999px;color:var(--c-ink)}
+body[data-theme="04"] .cast-promise{background:none;border:0;padding:8px 0 0}
+body[data-theme="04"] .cast-promise>h2{font:800 26px/1.35 "Hiragino Sans","Noto Sans JP",sans-serif;color:var(--c-ink);margin:6px 0 10px}
+body[data-theme="04"] .cast-promise>p{color:var(--c-sub)}
+body[data-theme="04"] .oj-values>div{background:#fff;border:1px solid var(--c-line);border-radius:16px;box-shadow:none}
+body[data-theme="04"] .oj-values>div>span{background:none;color:var(--c-sub);border:0;font-weight:700}
+body[data-theme="04"] .cast-disclosure{background:#f1f2f4;border:0;border-radius:12px;color:var(--c-sub)}
+body[data-theme="04"] .cast-hub-list{padding-left:0;padding-right:0}
+body[data-theme="04"] .cast-card .cast-actions{display:block}
+body[data-theme="04"] .cast-card .cast-actions button{width:100%}
+body[data-theme="04"] .type-points li{background:none;border-radius:0}
+body[data-theme="04"] #mh-type-root>.cast-tabs{margin:4px 20px 20px}
+body[data-theme="04"] .cast-tabs button[aria-current=page]{outline:0;box-shadow:none;background:#fff}
+body[data-theme="04"] .oj-values{display:grid;gap:8px}
+
+/* 会員登録の箱：案内文とボタンの文字を中央に（2026-12-08 ユーザー指示） */
+body[data-theme="04"] .registration-box .registration-lead,body[data-theme="04"] .registration-box .registration-note{text-align:center}
+body[data-theme="04"] .registration-box .cta-green{position:relative;justify-content:center;padding-left:40px;padding-right:40px}
+body[data-theme="04"] .registration-box .cta-green>span:not(.cta-chat){flex:1;text-align:center}
+body[data-theme="04"] .registration-box .cta-green>span:not(.cta-chat)>small,body[data-theme="04"] .registration-box .cta-green>span:not(.cta-chat)>b{display:block;text-align:center}
+body[data-theme="04"] .registration-box .cta-green>svg{position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+
+/* 細かいずれの修正（2026-12-08 ユーザー指摘「買い目と予算を、確認。とかのデザインがちょっとずれて」） */
+body[data-theme="04"] .oj-page .oj-heading{display:flex;align-items:baseline;gap:10px}
+body[data-theme="04"] .oj-page .oj-heading>span{display:inline;flex:none;width:auto;height:auto;min-width:0;font:700 13px/1 "Helvetica Neue",Arial,"Hiragino Sans",sans-serif;letter-spacing:.08em}
+body[data-theme="04"] .oj-article .cast-strip em{white-space:nowrap;margin-left:auto;font-style:normal}
+body[data-theme="04"] .oj-article .analysis-lead{font-weight:500;line-height:1.8}
+body[data-theme="04"] .oj-article .ticket .horse-id{background:none;border:0;border-radius:0;padding:4px 0 6px}
+body[data-theme="04"] .oj-article .ticket .bet-pair{padding:12px 0}
+body[data-theme="04"] .oj-article .frame-guide{background:#fff;border:1px solid var(--c-line);border-radius:16px}
+body[data-theme="04"] .oj-article .mg-horses{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body[data-theme="04"] .oj-article .mg-horses .horse-id{padding:14px 8px;margin:0}
+body[data-theme="04"] .oj-article .cast-strip em{flex:none;width:auto;max-width:none;text-align:right}
+body[data-theme="04"] .oj-article .result-receipt .oj-heading{margin-top:18px}
+body[data-theme="04"] .oj-article .result-receipt .result-status{border:0;border-radius:12px}
+
+/* 中のページ（結果・料金・マイページ・このサイトについて）：余白と色をホームにそろえる */
+body[data-theme="04"] .content.inner-page:not(.ad-page){background:var(--c-bg);padding-left:20px;padding-right:20px}
+body[data-theme="04"] .inner-page:not(.ad-page) .back-link{background:none;border:0;margin-left:-20px;margin-right:-20px;padding-left:20px;color:var(--c-sub)}
+body[data-theme="04"] .inner-page:not(.ad-page) .page-masthead{background:none;border:0;margin-left:0;margin-right:0;padding:8px 0 16px}
+body[data-theme="04"] .inner-page:not(.ad-page) .page-masthead>span{background:none;color:var(--c-sub);padding:0;font-size:12px;font-weight:700;letter-spacing:.1em}
+body[data-theme="04"] .inner-page:not(.ad-page) .page-masthead>h1{font:800 26px/1.35 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color:var(--c-ink);margin:6px 0}
+body[data-theme="04"] .inner-page:not(.ad-page) .page-masthead>p{color:var(--c-sub);font-weight:500}
+body[data-theme="04"] .lg-draft{background:#fff;border:1px solid var(--c-line);border-left:4px solid var(--c-ink);border-radius:12px;margin-left:0;margin-right:0}
+body[data-theme="04"] .lg-draft b{color:var(--c-ink)}
+body[data-theme="04"] .pl-card{margin-left:0;margin-right:0;padding:18px}
+body[data-theme="04"] .pl-card .pl-label{background:var(--c-ink);border-radius:6px}
+body[data-theme="04"] .pl-card .pl-status{border-color:var(--c-line);color:var(--c-sub)}
+body[data-theme="04"] .pl-card .pl-status.on{border-color:#bfe8cf;background:#e3f7eb;color:#007a37}
+body[data-theme="04"] .pl-card .pl-price b{color:var(--c-ink)}
+body[data-theme="04"] .pl-card .pl-schedule{border-color:var(--c-line)}
+body[data-theme="04"] .mh-tally>span,body[data-theme="04"] .mh-result{border:1px solid var(--c-line);border-radius:14px;background:#fff}
+body[data-theme="04"] .mh-result .mh-result-status{border-radius:999px}
+body[data-theme="04"] .mh-result .mh-result-status.hit{background:var(--c-ink);color:#fff;border-color:var(--c-ink)}
+body[data-theme="04"] .inner-page:not(.ad-page) .detail-bar{display:flex;align-items:baseline;gap:10px;font:800 18px/1.4 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color:var(--c-ink);margin:32px 0 12px}
+body[data-theme="04"] .inner-page:not(.ad-page) .detail-bar::after{display:none}
+body[data-theme="04"] .inner-page:not(.ad-page) .detail-bar>span{display:inline;flex:none;width:auto;height:auto;min-width:0;padding:0;background:none;border:0;box-shadow:none;color:var(--c-sub);font:700 13px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.08em}
+body[data-theme="04"] .catalog-card>.cast-strip{grid-column:1/3}
+body[data-theme="04"] .catalog-card>.catalog-status>span:last-child{grid-column:1/-1;grid-row:2;margin-top:10px;overflow:visible;text-overflow:clip}
+body[data-theme="04"] .catalog-card>.catalog-race-copy{padding-top:2px}
+
+/* ログイン・会員登録・マイページ（ログイン前）・有料記事の案内（2026-12-08 見直し） */
+body[data-theme="04"] main .cta-green{position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 40px;background:var(--c-go);background-image:none;color:#fff;border:0;outline:0;border-radius:12px;box-shadow:none;text-shadow:none}
+body[data-theme="04"] main .cta-green>span:not(.cta-chat){flex:1;text-align:center}
+body[data-theme="04"] main .cta-green small{display:block;text-align:center;color:#fff;opacity:.9;font-size:11.5px;font-weight:600;text-shadow:none}
+body[data-theme="04"] main .cta-green b{display:block;text-align:center;color:#fff;font-size:16px;font-weight:800;text-shadow:none}
+body[data-theme="04"] main .cta-green>svg{position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+body[data-theme="04"] .ac-guest>b{font-size:16px;font-weight:800;color:var(--c-ink)}
+body[data-theme="04"] .ac-guest>p{color:var(--c-sub)}
+body[data-theme="04"] .member-shortcuts{gap:8px}
+body[data-theme="04"] .member-shortcuts button{font-size:13.5px;white-space:nowrap;padding-left:14px;padding-right:10px;min-width:0}
+body[data-theme="04"] .member-menu .menu-icon{background:#f1f2f4;border:0;border-radius:10px;color:var(--c-ink)}
+body[data-theme="04"] .ac-tabs{background:#fff;border:1px solid var(--c-line);border-radius:999px;padding:4px;gap:4px;box-shadow:none;overflow:hidden}
+body[data-theme="04"] .ac-tabs button{border:0;border-radius:999px;background:none;color:var(--c-sub);box-shadow:none;min-height:40px;font-weight:700}
+body[data-theme="04"] .ac-tabs button[aria-pressed=true]{background:var(--c-ink);color:#fff}
+body[data-theme="04"] .ac-form{background:#fff;border:1px solid var(--c-line);border-radius:16px;box-shadow:none;padding:18px}
+body[data-theme="04"] .ac-form label{color:var(--c-ink);font-weight:700;font-size:13px}
+body[data-theme="04"] .ac-form input{border:1px solid #cfd3d8;border-radius:10px;background:#fff;box-shadow:none}
+body[data-theme="04"] .ac-form input:focus{border-color:var(--c-ink);outline:2px solid rgba(17,19,21,.12)}
+body[data-theme="04"] .ac-form .ac-reveal{background:#fff;border:1px solid #cfd3d8;border-radius:10px;color:var(--c-ink);box-shadow:none}
+body[data-theme="04"] .ac-form .ac-submit{position:relative;justify-content:center;text-align:center;border-radius:12px;min-height:50px}
+body[data-theme="04"] .ac-form .ac-submit>svg{position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+body[data-theme="04"] .ac-form .text-button{display:block;margin:14px auto 0;color:var(--c-sub);text-decoration:underline}
+body[data-theme="04"] .oj-article .oj-price{background:#fff;border:1px solid var(--c-line);border-radius:16px;box-shadow:none;outline:0}
+body[data-theme="04"] .oj-article .copy-box{background:#fff;border:1px solid var(--c-line);border-left:4px solid var(--c-ink);border-radius:12px;box-shadow:none}
+body[data-theme="04"] .oj-article .oj-caution{background:#f1f2f4;border:0;border-left:4px solid var(--c-ink);border-radius:12px}
